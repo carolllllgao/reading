@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reading App · 4 Tabs Redesign</title>
+<style>
+  :root{
+    --page-bg:#eceae5; --card:#ffffff; --ink:#22201c; --muted:#6f6a60; --line:#ded9cd;
+    /* app light */
+    --l-bg:#F1EADD; --l-surface:#FBF7EF; --l-surface2:#E8E0CF; --l-text:#38362F;
+    --l-text2:#7C7565; --l-border:#ded4c0; --l-accent:#3F7A5E; --l-accentSoft:rgba(63,122,94,.15);
+    /* app dark */
+    --d-bg:#201F1B; --d-surface:#2C2A25; --d-surface2:#34322C; --d-text:#C8C1B2;
+    --d-text2:#8A8577; --d-border:#3C3933; --d-accent:#5FA582; --d-accentSoft:rgba(95,165,130,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+    background:var(--page-bg);color:var(--ink);padding:34px 26px 70px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1320px;margin:0 auto}
+  header{margin-bottom:22px}
+  h1{font-size:23px;font-weight:650;letter-spacing:-.4px}
+  .sub{color:var(--muted);font-size:14px;margin-top:6px;max-width:760px}
+  .toolbar{display:flex;align-items:center;gap:18px;margin:20px 0 30px;flex-wrap:wrap;
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+  .seg button{font:inherit;font-size:13px;padding:7px 16px;border:0;background:#fff;color:#555;cursor:pointer;transition:.15s}
+  .seg button+button{border-left:1px solid var(--line)}
+  .seg button.active{background:#3F7A5E;color:#fff}
+  .legend{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .legend .dot{width:8px;height:8px;border-radius:50%;background:#3F7A5E;display:inline-block}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  @media(max-width:1180px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:640px){.grid{grid-template-columns:1fr}}
+  .cell{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px}
+  .cell-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:4px;padding:0 3px}
+  .cell-title{font-size:16px;font-weight:650}
+  .cell-tag{font-size:11px;color:#3F7A5E;background:rgba(63,122,94,.1);padding:2px 8px;border-radius:20px}
+  .cell-desc{font-size:12px;color:var(--muted);padding:0 3px;margin-bottom:14px;min-height:32px}
+  .changes{list-style:none;margin-top:14px;padding:12px 4px 0;border-top:1px dashed var(--line)}
+  .changes li{font-size:11.5px;color:#55504a;padding:3px 0 3px 16px;position:relative;line-height:1.5}
+  .changes li::before{content:"";position:absolute;left:2px;top:9px;width:6px;height:6px;border-radius:50%;background:#3F7A5E}
+
+  /* ---------- phone ---------- */
+  .phone{height:600px;border-radius:36px;border:7px solid #262521;background:var(--l-bg);
+    box-shadow:0 14px 30px rgba(0,0,0,.16);overflow:hidden;display:flex;flex-direction:column;position:relative;color:var(--l-text)}
+  .dark .phone{background:var(--d-bg);color:var(--d-text)}
+  .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:78px;height:17px;background:#262521;border-radius:0 0 11px 11px;z-index:5}
+  .status{flex:none;height:30px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:10.5px;font-family:-apple-system,sans-serif;opacity:.85}
+  .screen{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+  .scroll{flex:1;min-height:0;overflow:hidden;padding:6px 16px 10px}
+  .hd{display:flex;align-items:center;justify-content:space-between;margin:4px 0 2px}
+  .hd h2{font-size:25px;font-weight:680;letter-spacing:-.6px}
+  .greet{font-size:11.5px;color:var(--l-text2);margin-bottom:14px}
+  .dark .greet{color:var(--d-text2)}
+  .add{width:30px;height:30px;border-radius:50%;background:var(--l-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:400}
+  .dark .add{background:var(--d-accent)}
+  .card{background:var(--l-surface);border:1px solid var(--l-border);border-radius:12px}
+  .dark .card{background:var(--d-surface);border-color:var(--d-border)}
+  .muted{color:var(--l-text2)} .dark .muted{color:var(--d-text2)}
+  .accent{color:var(--l-accent)} .dark .accent{color:var(--d-accent)}
+  .ic{width:16px;height:16px;flex:none}
+
+  /* stat strip */
+  .stats{display:flex;align-items:center;gap:0;padding:11px 4px;margin:2px 0 14px}
+  .stat{flex:1;text-align:center;position:relative}
+  .stat+.stat::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:1px;background:var(--l-border)}
+  .dark .stat+.stat::before{background:var(--d-border)}
+  .stat b{display:block;font-size:19px;font-weight:680;line-height:1.1}
+  .stat span{font-size:10px;color:var(--l-text2)}
+  .dark .stat span{color:var(--d-text2)}
+  /* primary */
+  .primary{width:100%;background:var(--l-accent);color:#fff;border-radius:10px;padding:11px;font-size:13.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px}
+  .dark .primary{background:var(--d-accent);color:#1c1a16}
+  /* chips */
+  .chips{display:flex;gap:6px;margin:14px 0 12px;overflow:hidden}
+  .chip{font-size:11px;padding:5px 11px;border-radius:16px;border:1px solid var(--l-border);color:var(--l-text2);white-space:nowrap;background:var(--l-surface)}
+  .dark .chip{border-color:var(--d-border);color:var(--d-text2);background:var(--d-surface)}
+  .chip.on{background:var(--l-accent);color:#fff;border-color:var(--l-accent)}
+  .dark .chip.on{background:var(--d-accent);border-color:var(--d-accent);color:#1c1a16}
+  /* empty featured */
+  .feature{margin-top:4px;border:1.5px dashed var(--l-border);border-radius:14px;padding:20px 16px;text-align:center;background:var(--l-surface)}
+  .dark .feature{border-color:var(--d-border);background:var(--d-surface2)}
+  .ficon{width:46px;height:46px;border-radius:14px;background:var(--l-accentSoft);color:var(--l-accent);display:flex;align-items:center;justify-content:center;margin:0 auto 10px}
+  .dark .ficon{background:var(--d-accentSoft);color:var(--d-accent)}
+  .feature h3{font-size:14px;font-weight:650;margin-bottom:4px}
+  .feature p{font-size:11px;color:var(--l-text2);line-height:1.55}
+  .dark .feature p{color:var(--d-text2)}
+  .two{display:flex;gap:8px;margin-top:13px}
+  .ghost{flex:1;font-size:11px;padding:8px 4px;border-radius:9px;border:1px solid var(--l-border);color:var(--l-text);background:var(--l-bg);display:flex;align-items:center;justify-content:center;gap:5px}
+  .dark .ghost{border-color:var(--d-border);color:var(--d-text);background:var(--d-bg)}
+  /* book card */
+  .book{display:flex;gap:11px;padding:11px;margin-bottom:9px}
+  .cover{width:46px;height:62px;border-radius:6px;flex:none;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;color:#fff}
+  .b1{background:linear-gradient(145deg,#5c8f74,#3F7A5E)} .b2{background:linear-gradient(145deg,#b98a5a,#96683c)} .b3{background:linear-gradient(145deg,#7a7fa8,#4e537f)}
+  .binfo{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .bt{font-size:12.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ba{font-size:10.5px;color:var(--l-text2);margin-top:2px} .dark .ba{color:var(--d-text2)}
+  .track{height:3px;border-radius:3px;background:var(--l-surface2);margin-top:8px;overflow:hidden} .dark .track{background:var(--d-surface2)}
+  .fill{height:100%;border-radius:3px;background:var(--l-accent)} .dark .fill{background:var(--d-accent)}
+
+  /* segmented */
+  .seg2{display:flex;border:1px solid var(--l-border);border-radius:9px;overflow:hidden;margin:14px 0}
+  .dark .seg2{border-color:var(--d-border)}
+  .seg2 button{flex:1;font:inherit;font-size:11.5px;padding:7px;border:0;background:transparent;color:var(--l-text2)}
+  .dark .seg2 button{color:var(--d-text2)}
+  .seg2 button.on{background:var(--l-surface2);color:var(--l-text);font-weight:600}
+  .dark .seg2 button.on{background:var(--d-surface2);color:var(--d-text)}
+  /* theme tags */
+  .themes{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:15px}
+  .ttag{font-size:11.5px;padding:6px 11px;border-radius:9px;background:var(--l-accentSoft);color:var(--l-accent);font-weight:550}
+  .dark .ttag{background:var(--d-accentSoft);color:var(--d-accent)}
+  .ttag i{font-style:normal;opacity:.65;margin-left:3px;font-size:10px}
+  .sect{font-size:11px;font-weight:650;color:var(--l-text2);letter-spacing:.4px;margin:4px 0 8px;text-transform:uppercase}
+  .dark .sect{color:var(--d-text2)}
+  .note{padding:10px 12px;margin-bottom:9px}
+  .note .q{font-size:12px;line-height:1.5}
+  .note .meta{display:flex;gap:6px;align-items:center;margin-top:7px;font-size:10px;color:var(--l-text2)}
+  .dark .note .meta{color:var(--d-text2)}
+  .pill{background:var(--l-accentSoft);color:var(--l-accent);padding:2px 7px;border-radius:6px;font-size:9.5px}
+  .dark .pill{background:var(--d-accentSoft);color:var(--d-accent)}
+
+  /* AI find — composer pinned above tabs */
+  .convo{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:6px 16px 0}
+  .prompts{display:flex;flex-direction:column;gap:8px;margin-top:26px}
+  .prompt{align-self:flex-start;max-width:92%;font-size:12px;padding:10px 13px;border-radius:14px 14px 14px 4px;
+    background:var(--l-surface);border:1px solid var(--l-border);color:var(--l-text)}
+  .dark .prompt{background:var(--d-surface);border-color:var(--d-border);color:var(--d-text)}
+  .hint{font-size:11px;color:var(--l-text2);text-align:center;margin-top:22px;line-height:1.7}
+  .dark .hint{color:var(--d-text2)}
+  .composer{flex:none;display:flex;gap:8px;align-items:center;padding:10px 16px 12px;border-top:1px solid var(--l-border);background:var(--l-bg)}
+  .dark .composer{border-color:var(--d-border);background:var(--d-bg)}
+  .field{flex:1;display:flex;align-items:center;gap:7px;border:1px solid var(--l-border);background:var(--l-surface);border-radius:12px;padding:10px 12px;font-size:11.5px;color:var(--l-text2)}
+  .dark .field{border-color:var(--d-border);background:var(--d-surface);color:var(--d-text2)}
+  .send{width:36px;height:36px;border-radius:11px;background:var(--l-accent);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+  .dark .send{background:var(--d-accent);color:#1c1a16}
+
+  /* me */
+  .profile{display:flex;align-items:center;gap:11px;padding:13px;margin:4px 0 16px}
+  .avatar{width:42px;height:42px;border-radius:50%;background:var(--l-accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:650}
+  .dark .avatar{background:var(--d-accent);color:#1c1a16}
+  .pname{font-size:14px;font-weight:650} .prole{font-size:10.5px;color:var(--l-text2)} .dark .prole{color:var(--d-text2)}
+  .group{margin-bottom:15px}
+  .gtitle{font-size:10.5px;font-weight:650;color:var(--l-text2);letter-spacing:.5px;margin-bottom:7px;padding-left:3px}
+  .dark .gtitle{color:var(--d-text2)}
+  .rows{padding:2px 12px}
+  .row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;font-size:12px;border-bottom:1px solid var(--l-border)}
+  .dark .row{border-color:var(--d-border)}
+  .row:last-child{border-bottom:0}
+  .row .rlabel{display:flex;align-items:center;gap:8px}
+  .row .val{font-size:11px;color:var(--l-text2);display:flex;align-items:center;gap:5px}
+  .dark .row .val{color:var(--d-text2)}
+  .mini-seg{display:flex;gap:3px}
+  .mini-seg span{font-size:9.5px;padding:3px 7px;border-radius:6px;border:1px solid var(--l-border);color:var(--l-text2)}
+  .dark .mini-seg span{border-color:var(--d-border);color:var(--d-text2)}
+  .mini-seg span.on{background:var(--l-accent);color:#fff;border-color:var(--l-accent)}
+  .dark .mini-seg span.on{background:var(--d-accent);border-color:var(--d-accent);color:#1c1a16}
+  .sw{display:flex;gap:6px}
+  .sw i{width:15px;height:15px;border-radius:50%;display:block;border:2px solid transparent}
+  .sw i.on{box-shadow:0 0 0 2px var(--l-accent)} .dark .sw i.on{box-shadow:0 0 0 2px var(--d-accent)}
+
+  /* tabbar */
+  .tabs{flex:none;height:60px;display:flex;align-items:center;border-top:1px solid var(--l-border);background:var(--l-bg);padding-bottom:env(safe-area-inset-bottom)}
+  .dark .tabs{border-color:var(--d-border);background:var(--d-bg)}
+  .tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--l-text2);font-size:9.5px}
+  .dark .tab{color:var(--d-text2)}
+  .tab.on{color:var(--l-accent)} .dark .tab.on{color:var(--d-accent)}
+  .tab svg{width:19px;height:19px}
+
+  .fix{display:inline-block;font-size:10px;color:#fff;background:#b4493f;padding:1px 7px;border-radius:20px;margin-left:6px;vertical-align:middle}
+  footer{margin-top:34px;font-size:12px;color:var(--muted);text-align:center;line-height:1.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Reading App · 四个 Tab 重新设计</h1>
+    <p class="sub">核心原则：每屏一打开就知道「这是干嘛的、下一步点哪」。延续苹方 + 墨绿 + 护眼配色；修掉 AI Find 输入被遮挡的硬 bug,并给空状态、笔记、设置建立统一的信息层级。</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="seg" id="themeSeg">
+      <button class="active" data-t="light">浅色 Light</button>
+      <button data-t="dark">深色 Dark</button>
+    </div>
+    <span class="legend"><span class="dot"></span> 墨绿 = 主行动 / 当前焦点</span>
+    <span class="legend"><span class="fix">修复</span> 标注处为解决旧版问题</span>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <!-- ============ READ ============ -->
+    <div class="cell">
+      <div class="cell-head"><span class="cell-title">1 · Read 书库</span><span class="cell-tag">有引导</span></div>
+      <div class="cell-desc">从「空列表」改成「有温度的首页」：统计 → 主行动 → 筛选 → 内容。</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
+        <div class="screen">
+          <div class="scroll">
+            <div class="hd"><h2>Library</h2><div class="add">+</div></div>
+            <div class="greet">Good evening, Carol ☀</div>
+            <div class="card stats">
+              <div class="stat"><b>3</b><span>books</span></div>
+              <div class="stat"><b>12</b><span>notes</span></div>
+              <div class="stat"><b class="accent">+2</b><span>this week</span></div>
+            </div>
+            <div class="primary">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              Add a book
+            </div>
+            <div class="chips"><span class="chip on">All</span><span class="chip">AI</span><span class="chip">Finance</span><span class="chip">Growth</span></div>
+            <div class="feature">
+              <div class="ficon"><svg class="ic" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
+              <h3>Your library is empty</h3>
+              <p>Bring in a book and start turning<br>reading into notes.</p>
+              <div class="two">
+                <div class="ghost">Import files</div>
+                <div class="ghost">Paste text</div>
+              </div>
+            </div>
+          </div>
+          <div class="tabs"></div>
+        </div>
+      </div>
+      <ul class="changes">
+        <li>顶部统计条让「有多少、本周进展」一眼可见</li>
+        <li>主行动 Add a book 用墨绿实心，成为唯一焦点</li>
+        <li>空状态给两个明确入口，不再是一句干巴巴的提示</li>
+      </ul>
+    </div>
+
+    <!-- ============ NOTES ============ -->
+    <div class="cell">
+      <div class="cell-head"><span class="cell-title">2 · Notes 笔记</span><span class="cell-tag">双视图</span></div>
+      <div class="cell-desc">先给主题聚合,再给最近笔记。类目 / 主题一键切换,符合你定的两种看法。</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
+        <div class="screen">
+          <div class="scroll">
+            <div class="hd"><h2>Notes</h2><div class="add" style="background:var(--l-surface2);color:var(--l-text2)">⋯</div></div>
+            <div class="greet">Your ideas, organized</div>
+            <div class="card stats">
+              <div class="stat"><b>12</b><span>notes</span></div>
+              <div class="stat"><b>4</b><span>themes</span></div>
+              <div class="stat"><b>3</b><span>books</span></div>
+            </div>
+            <div class="seg2"><button class="on">By theme</button><button>By category</button></div>
+            <div class="sect">AI themes</div>
+            <div class="themes">
+              <span class="ttag">AI agents<i>5</i></span>
+              <span class="ttag">Compounding<i>3</i></span>
+              <span class="ttag">Focus<i>2</i></span>
+              <span class="ttag">Wealth<i>2</i></span>
+            </div>
+            <div class="sect">Recent</div>
+            <div class="card note">
+              <div class="q">「The best way to predict the future is to invent it.」</div>
+              <div class="meta"><span class="pill">AI agents</span><span>· The Innovator's Dilemma</span></div>
+            </div>
+            <div class="card note">
+              <div class="q">Small daily improvements compound into remarkable results.</div>
+              <div class="meta"><span class="pill">Compounding</span><span>· Atomic Habits</span></div>
+            </div>
+          </div>
+          <div class="tabs"></div>
+        </div>
+      </div>
+      <ul class="changes">
+        <li>主题以标签云呈现,数量在角标,聚合关系一目了然</li>
+        <li>By theme / By category 切换,对应物理唯一、逻辑多归属</li>
+        <li>每条笔记带来源书 + 主题,可追根溯源</li>
+      </ul>
+    </div>
+
+    <!-- ============ AI FIND ============ -->
+    <div class="cell">
+      <div class="cell-head"><span class="cell-title">3 · AI Find</span><span class="cell-tag">修复遮挡</span></div>
+      <div class="cell-desc">输入框固定在 tab bar 之上(不再被压住);空态给可点的提问气泡。</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
+        <div class="screen">
+          <div class="convo">
+            <div class="hd" style="margin-bottom:2px"><h2>Ask AI</h2></div>
+            <div class="greet" style="margin-bottom:0">Search your notes in plain words</div>
+            <div class="prompts">
+              <div class="prompt">“Where did I note something about focus?”</div>
+              <div class="prompt">“What did my books say about AI agents?”</div>
+              <div class="prompt">“Connect my notes on compounding.”</div>
+            </div>
+            <div class="hint">Tap a suggestion or type your own.<br>Follow-up questions welcome.</div>
+          </div>
+          <div class="composer">
+            <div class="field">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+              Ask your library…
+            </div>
+            <div class="send"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+          </div>
+          <div class="tabs"></div>
+        </div>
+      </div>
+      <ul class="changes">
+        <li><b>修复:</b>输入区脱离滚动层,固定在 tab bar 上方,永不被遮挡</li>
+        <li>空态从「一句话」变成三个可点提问,降低开口门槛</li>
+        <li>对话式延续:点气泡即发问,可继续追问</li>
+      </ul>
+    </div>
+
+    <!-- ============ ME ============ -->
+    <div class="cell">
+      <div class="cell-head"><span class="cell-title">4 · Me 我的</span><span class="cell-tag">清晰分组</span></div>
+      <div class="cell-desc">按 Appearance / AI / Sync / Data 分组,设置项不再散落一屏。</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
+        <div class="screen">
+          <div class="scroll">
+            <div class="hd"><h2>Me</h2></div>
+            <div class="card profile">
+              <div class="avatar">C</div>
+              <div><div class="pname">Carol</div><div class="prole">Local mode · on this device</div></div>
+            </div>
+            <div class="group">
+              <div class="gtitle">APPEARANCE</div>
+              <div class="card rows">
+                <div class="row"><div class="rlabel">Theme</div><div class="mini-seg"><span>System</span><span class="on">Light</span><span>Dark</span></div></div>
+                <div class="row"><div class="rlabel">Accent</div><div class="sw"><i style="background:#3F7A5E" class="on"></i><i style="background:#b98a5a"></i><i style="background:#7a7fa8"></i><i style="background:#b4493f"></i></div></div>
+                <div class="row"><div class="rlabel">Font</div><div class="val">PingFang ›</div></div>
+              </div>
+            </div>
+            <div class="group">
+              <div class="gtitle">AI PROVIDER</div>
+              <div class="card rows">
+                <div class="row"><div class="rlabel">DeepSeek</div><div class="val accent">● Ready</div></div>
+                <div class="row"><div class="rlabel">Test connection</div><div class="val">›</div></div>
+              </div>
+            </div>
+            <div class="group">
+              <div class="gtitle">SYNC & DATA</div>
+              <div class="card rows">
+                <div class="row"><div class="rlabel">Sync now</div><div class="val">›</div></div>
+                <div class="row"><div class="rlabel">Export notes (.md)</div><div class="val">›</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tabs"></div>
+        </div>
+      </div>
+      <ul class="changes">
+        <li>四个分组,要改哪项直接定位,不用滚一屏找</li>
+        <li>主题 / 强调色就地切换(对应已实现的即时生效)</li>
+        <li>AI 与 Sync 状态明确显示 Ready / 本地,不再含糊</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    统一 tab bar：Read · Notes · AI Find · Me　|　图标线性化、选中态用墨绿　|　配色沿用白天 #F1EADD / 黑夜 #201F1B<br>
+    这是设计稿(静态),确认方向后再落到代码。哪一屏想调整,直接告诉我。
+  </footer>
+</div>
+
+<script>
+  // shared tab bar injected into every phone
+  const tabHTML = `
+    <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Read</span></div>
+    <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Notes</span></div>
+    <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2l7 10-7 10-7-10z"/></svg><span>AI Find</span></div>
+    <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/></svg><span>Me</span></div>`;
+  // assign correct active tab per cell
+  const actives = [0,1,2,3];
+  document.querySelectorAll('.tabs').forEach((bar,i)=>{
+    bar.innerHTML = tabHTML;
+    const tabs = bar.querySelectorAll('.tab');
+    tabs.forEach(t=>t.classList.remove('on'));
+    tabs[actives[i]].classList.add('on');
+  });
+  document.querySelectorAll('#themeSeg button').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('#themeSeg button').forEach(x=>x.classList.remove('active'));
+      b.classList.add('active');
+      document.body.classList.toggle('dark', b.dataset.t==='dark');
+    });
+  });
+</script>
+</body>
+</html>

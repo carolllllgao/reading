@@ -192,6 +192,18 @@
     <div class="note">原来十来个标题平铺一屏。现在 <b>Library / Sync & export / AI / Appearance & alerts / Data & backup</b>，一次只展开一组；<b>收起时右侧仍显示状态</b>（如「DeepSeek · key set」「On this device」），所以不展开也能读懂。</div>
   </div></div>
 
+  <div class="item"><div class="idx">33</div><div>
+    <div class="row"><div class="t">手机和电脑共用同一个书架</div><span class="pill done">已上线</span></div>
+    <div class="note">Me → Sync &amp; export → <b>STEP 1</b>，四个设备填同一串同步码即可。<b>同步码就是钥匙</b>，谁有它谁就能读写这个书架；服务端只存它的哈希，不存原文。<br>
+    每次同步：先取回对方的新内容合并 → 再上传自己这份。冲突按每条记录的更新时间取新，阅读时长的按天取大值，设置项「对方补空、本机不丢」。打开 App 时会自动静默取一次，所以手机上标的句子，电脑打开就能看见。<br>
+    <b>删除不会跟着同步</b>（没有墓碑记录），这是这一版明确的取舍。</div>
+  </div></div>
+
+  <div class="item"><div class="idx">34</div><div>
+    <div class="row"><div class="t">书籍正文也能跨设备</div><span class="pill done">已上线</span></div>
+    <div class="note">正文体积大，不放进那份清单。改为：导入时把正文单独存一份到服务端；另一台设备打开这本书时发现本地没有正文，自动取回并缓存，之后就和平常一样。所以「在手机上导入、在电脑上读」是通的。</div>
+  </div></div>
+
   <h2>二、21–24 的最终处理 <span class="n">21 / 22 已按你的决定落地，23 / 24 待推进</span></h2>
 
   <div class="item"><div class="idx">21</div><div>

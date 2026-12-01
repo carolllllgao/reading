@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Library 工具区 · 三个方案</title>
+<style>
+  :root{
+    --bg:#f2efe8; --surface:#fffdf8; --surface2:#ebe6db; --line:#e2ddd1;
+    --ink:#23211d; --muted:#6f6a60; --accent:#6E8F7E; --accent-soft:rgba(110,143,126,.16);
+    --danger:#8d5d5e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-font-smoothing:antialiased}
+  body{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+    background:#e8e4da;color:var(--ink);padding:34px 20px 70px;line-height:1.6}
+  .head{max-width:1160px;margin:0 auto 30px}
+  h1{font-size:26px;font-weight:650;letter-spacing:-.4px;margin-bottom:9px}
+  .lead{font-size:13.5px;color:#5f5a51;max-width:720px;line-height:1.8}
+  .lead b{color:var(--ink)}
+  .diag{font-size:12.5px;color:#7d6a52;background:#fdf8ee;border:1px solid #ecdfc6;border-radius:10px;
+    padding:12px 15px;margin-top:16px;max-width:760px;line-height:1.75}
+  .diag b{color:#8a6533}
+
+  .row{display:flex;gap:26px;max-width:1160px;margin:0 auto;align-items:flex-start;flex-wrap:wrap}
+  .col{flex:1 1 320px;min-width:300px;max-width:360px}
+  .tagline{display:flex;align-items:baseline;gap:8px;margin-bottom:11px}
+  .badge{width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;
+    display:flex;align-items:center;justify-content:center;font-weight:600;flex:none}
+  .tagline h2{font-size:15px;font-weight:600}
+  .tagline .pick{font-size:10.5px;color:#fff;background:var(--accent);border-radius:20px;padding:2px 8px;margin-left:2px}
+
+  /* phone */
+  .phone{width:100%;background:var(--bg);border-radius:30px;border:1px solid #d8d2c4;
+    box-shadow:0 14px 34px rgba(60,50,35,.10);overflow:hidden;padding:18px 16px 26px}
+  .phead{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+  .phead h3{font-size:23px;font-weight:650;letter-spacing:-.4px}
+  .phead .sub{font-size:11.5px;color:var(--muted);margin-top:1px}
+  .plus{width:32px;height:32px;border-radius:50%;background:var(--surface);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-size:19px;color:var(--muted)}
+
+  .search{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--line);
+    border-radius:11px;padding:9px 12px;color:var(--muted);font-size:13px;margin-bottom:12px}
+  .search .ph{flex:1}
+  .search.inline{padding-right:5px}
+
+  .chips{display:flex;gap:7px;overflow:hidden;align-items:center}
+  .chip{flex:none;font-size:12.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);
+    border-radius:20px;padding:7px 13px;white-space:nowrap}
+  .chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .chip.ghost{background:transparent;border-style:dashed;color:var(--muted)}
+  .chip.icon{padding:7px 11px;color:var(--accent);font-weight:600}
+  .chip.more{padding:7px 10px;color:var(--muted);letter-spacing:1px}
+
+  .books{display:grid;grid-template-columns:repeat(3,1fr);gap:11px 9px;margin-top:14px}
+  .bk .cv{aspect-ratio:2/3;border-radius:7px;background:linear-gradient(160deg,#cdc4b3,#b9a892);
+    display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:600}
+  .bk .tt{font-size:10.5px;margin-top:5px;line-height:1.35;color:var(--ink);
+    overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .bk .au{font-size:9.5px;color:var(--muted);margin-top:1px}
+  .bar{height:2px;background:var(--surface2);border-radius:2px;margin-top:5px}
+  .bar i{display:block;height:100%;background:var(--accent);border-radius:2px}
+
+  /* batch mode strip (variant A shows the contextual bar) */
+  .batchstrip{display:flex;align-items:center;gap:8px;background:var(--ink);border-radius:20px;
+    padding:7px 8px 7px 14px;margin-top:12px;color:#fff}
+  .batchstrip .cnt{font-size:12px;flex:1}
+  .batchstrip .b{font-size:12px;border-radius:16px;padding:5px 11px;background:rgba(255,255,255,.14)}
+  .batchstrip .b.dg{background:rgba(220,140,140,.28)}
+
+  .notes{font-size:12px;color:#5f5a51;margin-top:16px;line-height:1.8}
+  .notes li{margin-left:16px;margin-top:4px}
+  .notes b{color:var(--ink)}
+  .cons{color:var(--danger)}
+
+  .gridtoggle{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:3px}
+  .gridtoggle span{font-size:11px;padding:4px 9px;border-radius:16px;color:var(--muted)}
+  .gridtoggle span.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+
+  footer{max-width:1160px;margin:46px auto 0;font-size:12px;color:#6f6a60;line-height:1.9;
+    border-top:1px solid #d8d2c4;padding-top:18px}
+  @media(max-width:700px){ body{padding:22px 13px 50px} .col{max-width:none} }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>Library 工具区 · 三个排版方案</h1>
+  <p class="lead">
+    现在这块是 <b>三行三种形状</b>：一个孤立的长方形「Select」、一个胶囊「AI sort folders」带一长串说明、然后才是 chips 行。
+    同一层级的三件事被拆三层，而且没有一个共同的对齐轴。下面三张图只改这一块，其余不动。
+  </p>
+  <div class="diag">
+    <b>问题的根：</b>Select（进入多选）× AI sort（一次性动作）× chips（筛选）—— 三种性质不同的东西被平铺成三层。
+    正确做法是给它们各归其位：<b>筛选留在主行</b>，<b>批量收进操作入口</b>，<b>一次性动作收进菜单</b>，只在真的进入多选时才让位给操作条。
+  </div>
+</div>
+
+<div class="row">
+
+  <!-- A -->
+  <div class="col">
+    <div class="tagline"><span class="badge">A</span><h2>单行归位</h2><span class="pick">推荐</span></div>
+    <div class="phone">
+      <div class="phead">
+        <div><h3>Library</h3><div class="sub">24 books</div></div>
+        <div class="plus">+</div>
+      </div>
+      <div class="search">🔍<span class="ph">Search title, author, tag…</span></div>
+
+      <div class="chips">
+        <span class="chip on">All</span>
+        <span class="chip">AI</span>
+        <span class="chip">Finance</span>
+        <span class="chip">Self-growth</span>
+        <span class="chip icon">✦</span>
+        <span class="chip more">···</span>
+      </div>
+
+      <div class="books">
+        <div class="bk"><div class="cv" style="background:linear-gradient(160deg,#2f3a4a,#1c222c)">明</div><div class="tt">明亮的夜晚</div><div class="au">崔恩荣</div><div class="bar"><i style="width:62%"></i></div></div>
+        <div class="bk"><div class="cv" style="background:linear-gradient(160deg,#7c6b52,#4a3f2e)">W</div><div class="tt">The Coming Wave</div><div class="au">Suleyman</div><div class="bar"><i style="width:18%"></i></div></div>
+        <div class="bk"><div class="cv" style="background:linear-gradient(160deg,#5c6a58,#3a4438)">将</div><div class="tt">浪潮将至</div><div class="au">穆斯塔法</div><div class="bar"><i style="width:0%"></i></div></div>
+      </div>
+
+      <div class="batchstrip">
+        <span class="cnt">2 selected</span>
+        <span class="b">Move</span>
+        <span class="b dg">Delete</span>
+        <span class="b">Done</span>
+      </div>
+    </div>
+    <ul class="notes">
+      <li>三层压成 <b>一行</b>：chips 为主轴，尾部放 ✦（AI 排序）和 ···（管理菜单）。</li>
+      <li>进多选后 chips 行<b>整行让位</b>给深色操作条，不再和筛选挤在一起。</li>
+      <li>好处：默认状态最静；坏处：✦ 需要一次点击才知道是什么（hover/长按给说明）。</li>
+    </ul>
+  </div>
+
+  <!-- B -->
+  <div class="col">
+    <div class="tagline"><span class="badge">B</span><h2>搜索框内嵌</h2></div>
+    <div class="phone">
+      <div class="phead">
+        <div><h3>Library</h3><div class="sub">24 books</div></div>
+        <div class="plus">+</div>
+      </div>
+      <div class="search inline">
+        🔍<span class="ph">Search title, author, tag…</span>
+        <span class="chip icon" style="border:none;background:var(--accent-soft)">✦</span>
+        <span class="plus" style="width:28px;height:28px;font-size:15px">☑</span>
+      </div>
+
+      <div class="chips">
+        <span class="chip on">All</span>
+        <span class="chip">AI</span>
+        <span class="chip">Finance</span>
+        <span class="chip">Self-growth</span>
+        <span class="chip">Spirituality</span>
+      </div>
+
+      <div class="books">
+        <div class="bk"><div class="cv" style="background:linear-gradient(160deg,#2f3a4a,#1c222c)">明</div><div class="tt">明亮的夜晚</div><div class="au">崔恩荣</div><div class="bar"><i style="width:62%"></i></div></div>
+        <div class="bk"><div class="cv" style="background:linear-gradient(160deg,#7c6b52,#4a3f2e)">W</div><div class="tt">The Coming Wave</div><div class="au">Suleyman</div><div class="bar"><i style="width:18%"></i></div></div>
+        <div class="bk"><div class="cv" style="background:linear-gradient(160deg,#5c6a58,#3a4438)">将</div><div class="tt">浪潮将至</div><div class="au">穆斯塔法</div><div class="bar"><i style="width:0%"></i></div></div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li>整块工具区<b>只占一行</b>，页面里除了搜索和 chips 再没有别的控件。</li>
+      <li>最干净，但 <b>能力被藏得太深</b>：AI 排序变成小图标，你可能永远想不起来它在。</li>
+      <li class="cons">风险：搜索框右侧挤两个控件，长标题候选词多时容易误触。</li>
+    </ul>
+  </div>
+
+  <!-- C -->
+  <div class="col">
+    <div class="tagline"><span class="badge">C</span><h2>收进右上角菜单</h2></div>
+    <div class="phone">
+      <div class="phead">
+        <div><h3>Library</h3><div class="sub">24 books</div></div>
+        <div style="display:flex;gap:6px">
+          <div class="plus">···</div>
+          <div class="plus">+</div>
+        </div>
+      </div>
+      <div class="search">🔍<span class="ph">Search title, author, tag…</span></div>
+
+      <div class="chips">
+        <span class="chip on">All</span>
+        <span class="chip">AI</span>
+        <span class="chip">Finance</span>
+        <span class="chip">Self-growth</span>
+        <span class="chip">Spirituality</span>
+      </div>
+
+      <div class="books">
+        <div class="bk"><div class="cv" style="background:linear-gradient(160deg,#2f3a4a,#1c222c)">明</div><div class="tt">明亮的夜晚</div><div class="au">崔恩荣</div><div class="bar"><i style="width:62%"></i></div></div>
+        <div class="bk"><div class="cv" style="background:linear-gradient(160deg,#7c6b52,#4a3f2e)">W</div><div class="tt">The Coming Wave</div><div class="au">Suleyman</div><div class="bar"><i style="width:18%"></i></div></div>
+        <div class="bk"><div class="cv" style="background:linear-gradient(160deg,#5c6a58,#3a4438)">将</div><div class="tt">浪潮将至</div><div class="au">穆斯塔法</div><div class="bar"><i style="width:0%"></i></div></div>
+      </div>
+    </div>
+    <ul class="notes">
+      <li>页面里<b>一行多余控件都没有</b>，Select / AI sort / 全选都进 ··· 菜单。</li>
+      <li>最克制；但「选几本一起移走」变成两次点击，<b>常用动作被降级</b>。</li>
+      <li class="cons">批管理你刚说要用，藏进菜单不合适，只当备选。</li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  说明：三张图只动「搜索框以下、书目以上」这一块。chips 在窄屏可以横向滑动，末尾两个控件固定在右侧不参与滚动。<br>
+  你选 A / B / C，或者告诉我「A 但 ✦ 换成文字」这类混合，我按你选的落地。
+</footer>
+
+</body>
+</html>

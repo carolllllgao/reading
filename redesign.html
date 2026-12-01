@@ -30,7 +30,7 @@
   .legend{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
   .legend .dot{width:8px;height:8px;border-radius:50%;background:#3F7A5E;display:inline-block}
 
-  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   @media(max-width:1180px){.grid{grid-template-columns:repeat(2,1fr)}}
   @media(max-width:640px){.grid{grid-template-columns:1fr}}
   .cell{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 16px 18px}
@@ -160,6 +160,60 @@
   .sw i{width:15px;height:15px;border-radius:50%;display:block;border:2px solid transparent}
   .sw i.on{box-shadow:0 0 0 2px var(--l-accent)} .dark .sw i.on{box-shadow:0 0 0 2px var(--d-accent)}
 
+  /* reading time card (weekly bars) */
+  .time-card{padding:12px 13px;margin-bottom:2px}
+  .tc-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+  .tc-label{font-size:9.5px;font-weight:650;letter-spacing:.6px;color:var(--l-text2)} .dark .tc-label{color:var(--d-text2)}
+  .tc-total{font-size:19px;font-weight:680;letter-spacing:-.4px}
+  .tc-bars{display:flex;align-items:flex-end;gap:6px;height:62px;padding-bottom:14px;position:relative}
+  .tc-bar{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative}
+  .tc-bar i{width:100%;max-width:16px;border-radius:4px 4px 2px 2px;background:var(--l-accent);display:block}
+  .dark .tc-bar i{background:var(--d-accent)}
+  .tc-bar em{position:absolute;bottom:-13px;font-size:8px;font-style:normal;color:var(--l-text2)} .dark .tc-bar em{color:var(--d-text2)}
+  .tc-foot{font-size:10.5px;color:var(--l-text2);margin-top:16px} .dark .tc-foot{color:var(--d-text2)}
+  .tc-foot .up{color:var(--l-accent);font-weight:650} .dark .tc-foot .up{color:var(--d-accent)}
+  /* recently read row */
+  .recent-row{display:flex;align-items:center;gap:9px;margin-bottom:13px}
+  .mini-cover{width:34px;height:46px;border-radius:5px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700}
+  .recent-more{width:34px;height:46px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--l-text2);border:1px dashed var(--l-border)}
+  .dark .recent-more{color:var(--d-text2);border-color:var(--d-border)}
+  /* 3-per-row book grid */
+  .book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 9px}
+  .gbook{min-width:0}
+  .gcover{width:100%;height:74px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;font-weight:700;margin-bottom:5px}
+  .gt{font-size:9.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .gp{height:3px;border-radius:3px;background:var(--l-surface2);margin-top:4px;overflow:hidden} .dark .gp{background:var(--d-surface2)}
+  .gp i{display:block;height:100%;background:var(--l-accent);border-radius:3px} .dark .gp i{background:var(--d-accent)}
+  /* custom tag editor (Notes) */
+  .tag-edit{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:14px}
+  .tag-edit .ttag{position:relative;padding-right:22px}
+  .tag-edit .ttag b{position:absolute;right:6px;top:4px;font-weight:400;opacity:.6;font-size:11px}
+  .tag-add{font-size:11px;padding:5px 10px;border:1px dashed var(--l-border);border-radius:9px;color:var(--l-accent)}
+  .dark .tag-add{border-color:var(--d-border);color:var(--d-accent)}
+  /* period segmented (Me) */
+  .period{display:flex;gap:5px;margin:12px 0}
+  .period span{flex:1;text-align:center;font-size:10.5px;padding:6px;border-radius:8px;background:var(--l-surface2);color:var(--l-text2)}
+  .dark .period span{background:var(--d-surface2);color:var(--d-text2)}
+  .period span.on{background:var(--l-accent);color:#fff} .dark .period span.on{background:var(--d-accent);color:#1c1a16}
+  .compare{display:flex;align-items:flex-end;justify-content:space-around;height:88px;padding:10px 6px 0}
+  .cbar{width:34px;text-align:center}
+  .cbar .stack{height:62px;display:flex;flex-direction:column;justify-content:flex-end;gap:3px}
+  .cbar .stack i{display:block;width:100%;border-radius:4px;background:var(--accent-soft);min-height:6px}
+  .cbar .stack i.now{background:var(--l-accent)} .dark .cbar .stack i.now{background:var(--d-accent)}
+  .cbar span{font-size:9px;color:var(--l-text2);display:block;margin-top:6px} .dark .cbar span{color:var(--d-text2)}
+  /* insight / recommendation cards */
+  .insight{padding:11px 12px;margin-bottom:9px;display:flex;gap:9px;align-items:flex-start}
+  .insight .ib{width:28px;height:28px;border-radius:8px;background:var(--l-accentSoft);color:var(--l-accent);display:flex;align-items:center;justify-content:center;flex:none;font-size:13px}
+  .dark .insight .ib{background:var(--d-accentSoft);color:var(--d-accent)}
+  .insight .it{font-size:11.5px;line-height:1.5}
+  .insight .it b{display:block;font-size:12px;margin-bottom:2px}
+  .rec-book{display:flex;gap:10px;padding:10px;margin-bottom:9px}
+  .rec-book .rcover{width:40px;height:54px;border-radius:5px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;font-weight:700}
+  .rec-book .rinfo{flex:1;min-width:0}
+  .rec-book .rt{font-size:11.5px;font-weight:650}
+  .rec-book .ra{font-size:9.5px;color:var(--l-text2)} .dark .rec-book .ra{color:var(--d-text2)}
+  .rec-book .rwhy{font-size:9.5px;line-height:1.45;margin-top:4px;color:var(--l-accent)} .dark .rec-book .rwhy{color:var(--d-accent)}
+
   /* tabbar */
   .tabs{flex:none;height:60px;display:flex;align-items:center;border-top:1px solid var(--l-border);background:var(--l-bg);padding-bottom:env(safe-area-inset-bottom)}
   .dark .tabs{border-color:var(--d-border);background:var(--d-bg)}
@@ -179,8 +233,8 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Reading App · 四个 Tab 重新设计</h1>
-    <p class="sub">核心原则：每屏一打开就知道「这是干嘛的、下一步点哪」。延续苹方 + 墨绿 + 护眼配色；修掉 AI Find 输入被遮挡的硬 bug,并给空状态、笔记、设置建立统一的信息层级。</p>
+    <h1>Reading App · 界面设计（六屏）</h1>
+    <p class="sub">Tab 已改名 Library / Notes / Sparkles / Me。前三屏是「已落地」+ 设计整合；后三屏（tag 自定义管理、行为分析、书籍推荐）为待落地设计。配色与圆润图标沿用已确认方案。</p>
   </header>
 
   <div class="toolbar">
@@ -196,8 +250,8 @@
 
     <!-- ============ READ ============ -->
     <div class="cell">
-      <div class="cell-head"><span class="cell-title">1 · Read 书库</span><span class="cell-tag">有引导</span></div>
-      <div class="cell-desc">从「空列表」改成「有温度的首页」：统计 → 主行动 → 筛选 → 内容。</div>
+      <div class="cell-head"><span class="cell-title">1 · Library 书库</span><span class="cell-tag">已部分落地</span></div>
+      <div class="cell-desc">去掉大按钮(仅留右上 +)；加读书时长周对比、一行 3 本、最近阅读。</div>
       <div class="phone">
         <div class="notch"></div>
         <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
@@ -205,40 +259,53 @@
           <div class="scroll">
             <div class="hd"><h2>Library</h2><div class="add">+</div></div>
             <div class="greet">Good evening, Carol ☀</div>
-            <div class="card stats">
-              <div class="stat"><b>3</b><span>books</span></div>
-              <div class="stat"><b>12</b><span>notes</span></div>
-              <div class="stat"><b class="accent">+2</b><span>this week</span></div>
-            </div>
-            <div class="primary">
-              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
-              Add a book
-            </div>
-            <div class="chips"><span class="chip on">All</span><span class="chip">AI</span><span class="chip">Finance</span><span class="chip">Growth</span></div>
-            <div class="feature">
-              <div class="ficon"><svg class="ic" style="width:22px;height:22px" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></div>
-              <h3>Your library is empty</h3>
-              <p>Bring in a book and start turning<br>reading into notes.</p>
-              <div class="two">
-                <div class="ghost">Import files</div>
-                <div class="ghost">Paste text</div>
+            <!-- reading time this week vs last -->
+            <div class="card time-card">
+              <div class="tc-top"><span class="tc-label">READING THIS WEEK</span><span class="tc-total">6h 20m</span></div>
+              <div class="tc-bars">
+                <div class="tc-bar"><i style="height:64%"></i><em>M</em></div>
+                <div class="tc-bar"><i style="height:82%"></i><em>T</em></div>
+                <div class="tc-bar"><i style="height:45%"></i><em>W</em></div>
+                <div class="tc-bar"><i style="height:96%"></i><em>T</em></div>
+                <div class="tc-bar"><i style="height:70%"></i><em>F</em></div>
+                <div class="tc-bar"><i style="height:100%"></i><em>S</em></div>
+                <div class="tc-bar"><i style="height:30%"></i><em>S</em></div>
               </div>
+              <div class="tc-foot"><span class="up">↑ 18%</span> vs last week (5h 22m)</div>
+            </div>
+            <!-- recent -->
+            <div class="sect" style="margin-top:15px">RECENTLY READ</div>
+            <div class="recent-row">
+              <div class="mini-cover b1">A</div>
+              <div class="mini-cover b2">B</div>
+              <div class="mini-cover b3">C</div>
+              <div class="recent-more">+4</div>
+            </div>
+            <div class="chips"><span class="chip on">All</span><span class="chip">AI</span><span class="chip">Finance</span><span class="chip">Growth</span><span class="chip chip-add">+</span></div>
+            <!-- 3 books per row -->
+            <div class="book-grid">
+              <div class="gbook"><div class="gcover b1">A</div><div class="gt">Atomic Habits</div><div class="gp"><i style="width:68%"></i></div></div>
+              <div class="gbook"><div class="gcover b2">B</div><div class="gt">The Innovator's…</div><div class="gp"><i style="width:35%"></i></div></div>
+              <div class="gbook"><div class="gcover b3">C</div><div class="gt">Deep Work</div><div class="gp"><i style="width:92%"></i></div></div>
+              <div class="gbook"><div class="gcover b1">D</div><div class="gt">Thinking, Fast…</div><div class="gp"><i style="width:12%"></i></div></div>
+              <div class="gbook"><div class="gcover b2">E</div><div class="gt">The Almanack…</div><div class="gp"><i style="width:54%"></i></div></div>
+              <div class="gbook"><div class="gcover b3">F</div><div class="gt">Sapiens</div><div class="gp"><i style="width:0%"></i></div></div>
             </div>
           </div>
           <div class="tabs"></div>
         </div>
       </div>
       <ul class="changes">
-        <li>顶部统计条让「有多少、本周进展」一眼可见</li>
-        <li>主行动 Add a book 用墨绿实心，成为唯一焦点</li>
-        <li>空状态给两个明确入口，不再是一句干巴巴的提示</li>
+        <li><b>已落地:</b>去掉 Add a book 大按钮,只留右上 +</li>
+        <li>读书时长:柱状图 + 与上周对比(↑18%),数字和视觉双通道</li>
+        <li>一行 3 本网格 + 最近阅读横排,提高信息密度</li>
       </ul>
     </div>
 
     <!-- ============ NOTES ============ -->
     <div class="cell">
-      <div class="cell-head"><span class="cell-title">2 · Notes 笔记</span><span class="cell-tag">双视图</span></div>
-      <div class="cell-desc">先给主题聚合,再给最近笔记。类目 / 主题一键切换,符合你定的两种看法。</div>
+      <div class="cell-head"><span class="cell-title">2 · Notes 笔记</span><span class="cell-tag">双视图 + tag</span></div>
+      <div class="cell-desc">主题聚合 + 最近笔记；新增 tag 自定义（增/删/改名），点标签即筛选。</div>
       <div class="phone">
         <div class="notch"></div>
         <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
@@ -252,12 +319,13 @@
               <div class="stat"><b>3</b><span>books</span></div>
             </div>
             <div class="seg2"><button class="on">By theme</button><button>By category</button></div>
-            <div class="sect">AI themes</div>
-            <div class="themes">
-              <span class="ttag">AI agents<i>5</i></span>
-              <span class="ttag">Compounding<i>3</i></span>
-              <span class="ttag">Focus<i>2</i></span>
-              <span class="ttag">Wealth<i>2</i></span>
+            <div class="sect">YOUR TAGS <span style="font-weight:400;text-transform:none">· tap × to edit</span></div>
+            <div class="tag-edit">
+              <span class="ttag">AI agents<b>×</b></span>
+              <span class="ttag">Compounding<b>×</b></span>
+              <span class="ttag">Focus<b>×</b></span>
+              <span class="ttag">Wealth<b>×</b></span>
+              <span class="tag-add">+ new tag</span>
             </div>
             <div class="sect">Recent</div>
             <div class="card note">
@@ -273,7 +341,7 @@
         </div>
       </div>
       <ul class="changes">
-        <li>主题以标签云呈现,数量在角标,聚合关系一目了然</li>
+        <li><b>新增:</b>tag 可自定义——每个标签带 ×,点开改名/删除；“+ new tag”新建</li>
         <li>By theme / By category 切换,对应物理唯一、逻辑多归属</li>
         <li>每条笔记带来源书 + 主题,可追根溯源</li>
       </ul>
@@ -281,14 +349,14 @@
 
     <!-- ============ AI FIND ============ -->
     <div class="cell">
-      <div class="cell-head"><span class="cell-title">3 · AI Find</span><span class="cell-tag">修复遮挡</span></div>
+      <div class="cell-head"><span class="cell-title">3 · Sparkles 对话</span><span class="cell-tag">已修复遮挡</span></div>
       <div class="cell-desc">输入框固定在 tab bar 之上(不再被压住);空态给可点的提问气泡。</div>
       <div class="phone">
         <div class="notch"></div>
         <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
         <div class="screen">
           <div class="convo">
-            <div class="hd" style="margin-bottom:2px"><h2>Ask AI</h2></div>
+            <div class="hd" style="margin-bottom:2px"><h2>Sparkles</h2></div>
             <div class="greet" style="margin-bottom:0">Search your notes in plain words</div>
             <div class="prompts">
               <div class="prompt">“Where did I note something about focus?”</div>
@@ -329,6 +397,19 @@
               <div><div class="pname">Carol</div><div class="prole">Local mode · on this device</div></div>
             </div>
             <div class="group">
+              <div class="gtitle">READING TIME</div>
+              <div class="card" style="padding:11px 12px">
+                <div class="period"><span>Week</span><span class="on">Month</span><span>Year</span></div>
+                <div class="compare">
+                  <div class="cbar"><div class="stack"><i style="height:40%"></i><i class="now" style="height:55%"></i></div><span>Jul</span></div>
+                  <div class="cbar"><div class="stack"><i style="height:52%"></i><i class="now" style="height:68%"></i></div><span>Aug</span></div>
+                  <div class="cbar"><div class="stack"><i style="height:45%"></i><i class="now" style="height:82%"></i></div><span>Sep</span></div>
+                  <div class="cbar"><div class="stack"><i style="height:60%"></i><i class="now" style="height:100%"></i></div><span>Oct</span></div>
+                </div>
+                <div style="font-size:10px;color:var(--l-text2);text-align:center;margin-top:8px" class="muted">42h this month · <span style="color:var(--l-accent)">↑ 24%</span> vs last</div>
+              </div>
+            </div>
+            <div class="group">
               <div class="gtitle">APPEARANCE</div>
               <div class="card rows">
                 <div class="row"><div class="rlabel">Theme</div><div class="mini-seg"><span>System</span><span class="on">Light</span><span>Dark</span></div></div>
@@ -355,17 +436,92 @@
         </div>
       </div>
       <ul class="changes">
-        <li>四个分组,要改哪项直接定位,不用滚一屏找</li>
+        <li>新增 Reading time 卡:周 / 月 / 年切换,浅色=上期、实心=本期</li>
         <li>主题 / 强调色就地切换(对应已实现的即时生效)</li>
         <li>AI 与 Sync 状态明确显示 Ready / 本地,不再含糊</li>
+      </ul>
+    </div>
+
+    <!-- ============ SPARKLES · INSIGHTS ============ -->
+    <div class="cell">
+      <div class="cell-head"><span class="cell-title">5 · Sparkles 行为分析</span><span class="cell-tag">待实现</span></div>
+      <div class="cell-desc">AI 分析你的读书行为：哪本笔记最多、读得最快、哪本弃读了。</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
+        <div class="screen">
+          <div class="convo" style="padding:6px 16px">
+            <div class="hd"><h2>Your reading</h2></div>
+            <div class="greet" style="margin-bottom:14px">Insights from your notes &amp; books</div>
+            <div class="card insight"><div class="ib">✎</div><div class="it"><b>Most annotated</b>Atomic Habits — 8 notes, 2× your average.</div></div>
+            <div class="card insight"><div class="ib">⚡</div><div class="it"><b>Read fastest</b>The Innovator's Dilemma — finished in 4 days.</div></div>
+            <div class="card insight"><div class="ib">◌</div><div class="it"><b>Set aside</b>Sapiens — 12% read, no activity in 3 weeks.</div></div>
+            <div class="card insight"><div class="ib">↗</div><div class="it"><b>Your trend</b>Evenings are your peak reading time (9–11pm).</div></div>
+            <div class="hint" style="margin-top:18px">Based on local data only · ask a follow-up below</div>
+          </div>
+          <div class="composer">
+            <div class="field"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>Ask about your habits…</div>
+            <div class="send"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+          </div>
+          <div class="tabs"></div>
+        </div>
+      </div>
+      <ul class="changes">
+        <li>四类洞察卡片：笔记最多 / 读得最快 / 弃读 / 时间规律</li>
+        <li>每张卡有图标 + 一句结论 + 数据支撑，不堆数字</li>
+        <li>底部对话可追问，延续 Sparkles 对话式交互</li>
+      </ul>
+    </div>
+
+    <!-- ============ SPARKLES · RECOMMENDATIONS ============ -->
+    <div class="cell">
+      <div class="cell-head"><span class="cell-title">6 · Sparkles 书籍推荐</span><span class="cell-tag">待实现</span></div>
+      <div class="cell-desc">按书目 + 读书行为推荐，每本带 AI 概述、大纲、网络热评。</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
+        <div class="screen">
+          <div class="scroll">
+            <div class="hd"><h2>For you</h2></div>
+            <div class="greet">Based on your library &amp; reading habits</div>
+            <div class="card rec-book">
+              <div class="rcover b1">F</div>
+              <div class="rinfo"><div class="rt">Thinking in Systems</div><div class="ra">Donella Meadows · 320p</div><div class="rwhy">Because you noted a lot about compounding</div></div>
+            </div>
+            <div class="card rec-book">
+              <div class="rcover b2">D</div>
+              <div class="rinfo"><div class="rt">The Design of Everyday Things</div><div class="ra">Don Norman · 368p</div><div class="rwhy">You read The Innovator's Dilemma fast</div></div>
+            </div>
+            <div class="card rec-book">
+              <div class="rcover b3">A</div>
+              <div class="rinfo"><div class="rt">Antifragile</div><div class="ra">Nassim Taleb · 544p</div><div class="rwhy">Matches your Spirituality + Finance tags</div></div>
+            </div>
+            <div class="sect" style="margin-top:14px">DETAIL PEEK</div>
+            <div class="card" style="padding:11px 12px">
+              <div style="font-size:11px;font-weight:650;margin-bottom:5px">Thinking in Systems</div>
+              <div class="sect" style="margin:8px 0 3px">AI overview</div>
+              <div style="font-size:10px;line-height:1.55" class="muted">A short 3-sentence summary of the book…</div>
+              <div class="sect" style="margin:8px 0 3px">Outline</div>
+              <div style="font-size:10px;line-height:1.55" class="muted">1. The system behind events · 2. Feedback loops · 3. …</div>
+              <div class="sect" style="margin:8px 0 3px">Popular takes</div>
+              <div style="font-size:10px;line-height:1.55" class="muted">“Changed how I see problems” · ★ 4.6</div>
+            </div>
+          </div>
+          <div class="tabs"></div>
+        </div>
+      </div>
+      <ul class="changes">
+        <li>每本推荐都写「为什么推荐给你」，理由来自你的真实笔记/行为</li>
+        <li>点开有 AI 概述 / 大纲 / 网络热评三块(对应你问的"在哪里")</li>
+        <li>这三项目前是空字段，需接 AI + 数据源后才成立</li>
       </ul>
     </div>
 
   </div>
 
   <footer>
-    统一 tab bar：Read · Notes · AI Find · Me　|　图标线性化、选中态用墨绿　|　配色沿用白天 #F1EADD / 黑夜 #201F1B<br>
-    这是设计稿(静态),确认方向后再落到代码。哪一屏想调整,直接告诉我。
+    统一 tab bar：Library · Notes · Sparkles · Me　|　圆润图标 + 柔和胶囊底　|　配色沿用白天 #F1EADD / 黑夜 #201F1B<br>
+    标注「已落地」的已在真实 App 生效；标注「待实现」的是设计稿，确认后再写。
   </footer>
 </div>
 
@@ -374,12 +530,12 @@
   // icons: rounded caps/joins, unified stroke weight, soft capsule on the active item
   const S = 'fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewBox="0 0 24 24"';
   const tabHTML = `
-    <div class="tab on"><span class="iconwrap"><svg ${S}><path d="M12 6.6c-1.5-1.1-3.4-1.7-5.6-1.7-.5 0-1 .02-1.4.1v12.6c.4-.08.9-.1 1.4-.1 2.2 0 4.1.6 5.6 1.7 1.5-1.1 3.4-1.7 5.6-1.7.5 0 1 .02 1.4.1V5c-.4-.08-.9-.1-1.4-.1-2.2 0-4.1.6-5.6 1.7Z"/><path d="M12 6.6v12.6"/></svg></span><span>Read</span></div>
+    <div class="tab on"><span class="iconwrap"><svg ${S}><path d="M12 6.6c-1.5-1.1-3.4-1.7-5.6-1.7-.5 0-1 .02-1.4.1v12.6c.4-.08.9-.1 1.4-.1 2.2 0 4.1.6 5.6 1.7 1.5-1.1 3.4-1.7 5.6-1.7.5 0 1 .02 1.4.1V5c-.4-.08-.9-.1-1.4-.1-2.2 0-4.1.6-5.6 1.7Z"/><path d="M12 6.6v12.6"/></svg></span><span>Library</span></div>
     <div class="tab"><span class="iconwrap"><svg ${S}><rect x="5.6" y="3.9" width="12.8" height="16.2" rx="3.4"/><path d="M9.1 9.1h5.8M9.1 12.3h5.8M9.1 15.5h3.4"/></svg></span><span>Notes</span></div>
-    <div class="tab"><span class="iconwrap"><svg ${S}><path d="M12 3.3c.55 4.05 2.15 5.65 6.2 6.2-4.05.55-5.65 2.15-6.2 6.2-.55-4.05-2.15-5.65-6.2-6.2 4.05-.55 5.65-2.15 6.2-6.2Z"/><path d="M17.9 15.1c.2 1.5.8 2.1 2.3 2.3-1.5.2-2.1.8-2.3 2.3-.2-1.5-.8-2.1-2.3-2.3 1.5-.2 2.1-.8 2.3-2.3Z"/></svg></span><span>AI Find</span></div>
+    <div class="tab"><span class="iconwrap"><svg ${S}><path d="M12 3.3c.55 4.05 2.15 5.65 6.2 6.2-4.05.55-5.65 2.15-6.2 6.2-.55-4.05-2.15-5.65-6.2-6.2 4.05-.55 5.65-2.15 6.2-6.2Z"/><path d="M17.9 15.1c.2 1.5.8 2.1 2.3 2.3-1.5.2-2.1.8-2.3 2.3-.2-1.5-.8-2.1-2.3-2.3 1.5-.2 2.1-.8 2.3-2.3Z"/></svg></span><span>Sparkles</span></div>
     <div class="tab"><span class="iconwrap"><svg ${S}><circle cx="12" cy="8.4" r="3.6"/><path d="M5.6 20.1c.55-3.4 3.2-5.6 6.4-5.6s5.85 2.2 6.4 5.6"/></svg></span><span>Me</span></div>`;
   // assign correct active tab per cell
-  const actives = [0,1,2,3];
+  const actives = [0,1,2,3,2,2];
   document.querySelectorAll('.tabs').forEach((bar,i)=>{
     bar.innerHTML = tabHTML;
     const tabs = bar.querySelectorAll('.tab');

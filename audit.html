@@ -106,15 +106,15 @@
   </div></div>
 
   <div class="item"><div class="idx">7</div><div>
-    <div class="row"><div class="t">21–24 要往前走，分别缺什么</div><span class="pill part">见下文</span></div>
-    <div class="note">放在「二、部分落地」里逐条写清前置条件。</div>
+    <div class="row"><div class="t">21–24 要往前走，分别缺什么</div><span class="pill done">已定</span></div>
+    <div class="note">21 接受「只管桌面端」、22 收窄为「不做中文书评」、23 同意搭后端、24 最后做。</div>
   </div></div>
 
   <h2>一、已落地 <span class="n">现在就能验证</span></h2>
 
   <div class="item"><div class="idx">1</div><div>
     <div class="row"><div class="t">首页本周阅读时长（含与上周对比）</div><span class="pill done">已落地</span></div>
-    <div class="note">数据是真的：每次阅读按天写入日志，旧数据首次升级自动迁移。柱状图已按 2.md 从首页移除，只留文字。<span class="src">1.md 1.1 · 2.md 3</span></div>
+    <div class="note">数据是真的：每次阅读按天写入日志，旧数据首次升级自动迁移。首页只留 <b>7 根迷你柱</b>（一周的形状），大图表按 2.md 只放 Me。<span class="src">1.md 1.1 · 2.md 3</span></div>
   </div></div>
 
   <div class="item"><div class="idx">2</div><div>
@@ -182,19 +182,30 @@
     <div class="note">带上模型、完整端点、HTTP 状态、服务商原话；401 / 402 / 404 / 429 各有独立解释，并提示「key 是不是在另一条链接上」。</div>
   </div></div>
 
-  <h2>二、部分落地 <span class="n">21–24：每条都要你先点头才能再往前一步</span></h2>
+  <div class="item"><div class="idx">31</div><div>
+    <div class="row"><div class="t">Library 工具栏收成一行（方案 A）</div><span class="pill done">已落地</span></div>
+    <div class="note">原来三层：Select 一排、AI sort 一排、文件夹 chips 一排。现在<b>只有一行</b>——chips 横向滚动做主轴，右端固定 ✦（AI 排序）和 ⋯（管理菜单，进多选 / 重跑归类 / 新建文件夹）。进多选后整行换成深色操作条，不再往上叠第二条。</div>
+  </div></div>
+
+  <div class="item"><div class="idx">32</div><div>
+    <div class="row"><div class="t">Me 页分组（5 组，可折叠）</div><span class="pill done">已落地</span></div>
+    <div class="note">原来十来个标题平铺一屏。现在 <b>Library / Sync & export / AI / Appearance & alerts / Data & backup</b>，一次只展开一组；<b>收起时右侧仍显示状态</b>（如「DeepSeek · key set」「On this device」），所以不展开也能读懂。</div>
+  </div></div>
+
+  <h2>二、21–24 的最终处理 <span class="n">21 / 22 已按你的决定落地，23 / 24 待推进</span></h2>
 
   <div class="item"><div class="idx">21</div><div>
-    <div class="row"><div class="t">Obsidian 同步</div><span class="pill part">部分</span></div>
-    <div class="note">现状：Sync now 是<b>真导出</b>——每本书一个 .md、主题汇总一个 themes.md。Chrome/Edge 可选目录直接写入；Safari 逐个下载。<br>
-    <b>要再往前一步，只能在三条里选：</b>① 桌面端用 File System Access 记住目录（已支持，但每次仍需点一次授权）；② iOS 上建一个「快捷指令」，把 Downloads 里的 .md 自动移到 Obsidian 的 vault 目录（可全自动，需要你建一次快捷指令，我可以写好步骤）；③ 起后端做真双向（推翻「纯本地、Mac 不用常开」）。<br>
-    <b>静态网页无权持续读写你 Mac 上的文件夹</b>，这不是没做，是平台不给。</div>
+    <div class="row"><div class="t">Obsidian 导出目录（记住授权）</div><span class="pill done">已落地</span></div>
+    <div class="note">按你选的方案 1：<b>第一次</b>在 Me → Sync & export 点一次 Choose folder，句柄存进 IndexedDB；以后每次 Sync now <b>直接写进那个目录，不再弹选择器</b>。换目录 / 解绑也在同一处。<br>
+    <b>范围（你已确认）：只管桌面 Chrome/Edge。</b>iOS Safari 没有 File System Access API，手机上仍是逐个下载 .md。<br>
+    静态网页无权持续读写你 Mac 的文件夹，这是平台限制，不是没做。</div>
   </div></div>
 
   <div class="item"><div class="idx">22</div><div>
-    <div class="row"><div class="t">网络热评 / 评分</div><span class="pill part">部分</span></div>
-    <div class="note">现状：接的是 Open Library 公开数据——真实评分、评分人数、简介、初版年份。<br>
-    <b>要中文书评，需要你先选：</b>① 接受 Open Library（英文书准，中文书少）；② 加 Google Books API（中文书目多些，评分仍稀）；③ 抓豆瓣（无公开 API，随时被封且不合规，我不建议）。没有「稳定且合法」的免费中文书评接口，这一条是内容源的问题，不是代码问题。</div>
+    <div class="row"><div class="t">网络热评 / 评分（按你决定收窄）</div><span class="pill done">已按决定处理</span></div>
+    <div class="note"><b>中文书评不做。</b>书内已不再显示外部评分、评分人数、简介，导出的 .md 里也一并去掉。<br>
+    <b>保留的部分：</b>Sparkles 的推荐列表仍显示 Open Library 的真实评分与年份——推荐排序要用它，且那是「找下一本」的场景，不是书评。<br>
+    初版年份保留在书籍 Details 里（属于书籍元数据，不是书评）。</div>
   </div></div>
 
   <div class="item"><div class="idx">23</div><div>

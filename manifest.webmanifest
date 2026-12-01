@@ -1,0 +1,16 @@
+{
+  "name": "Read",
+  "short_name": "Read",
+  "description": "A private shelf for books, notes and the thinking in between.",
+  "id": "/reading/",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F1EADD",
+  "theme_color": "#F1EADD",
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -9,10 +9,10 @@
     --page-bg:#eceae5; --card:#ffffff; --ink:#22201c; --muted:#6f6a60; --line:#ded9cd;
     /* app light */
     --l-bg:#F1EADD; --l-surface:#FBF7EF; --l-surface2:#E8E0CF; --l-text:#38362F;
-    --l-text2:#7C7565; --l-border:#ded4c0; --l-accent:#3F7A5E; --l-accentSoft:rgba(63,122,94,.15);
+    --l-text2:#7C7565; --l-border:#ded4c0; --l-accent:#6E8F7E; --l-accentSoft:rgba(110,143,126,.15);
     /* app dark */
     --d-bg:#201F1B; --d-surface:#2C2A25; --d-surface2:#34322C; --d-text:#C8C1B2;
-    --d-text2:#8A8577; --d-border:#3C3933; --d-accent:#5FA582; --d-accentSoft:rgba(95,165,130,.18);
+    --d-text2:#8A8577; --d-border:#3C3933; --d-accent:#8FAB9B; --d-accentSoft:rgba(143,171,155,.18);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
@@ -26,9 +26,9 @@
   .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
   .seg button{font:inherit;font-size:13px;padding:7px 16px;border:0;background:#fff;color:#555;cursor:pointer;transition:.15s}
   .seg button+button{border-left:1px solid var(--line)}
-  .seg button.active{background:#3F7A5E;color:#fff}
+  .seg button.active{background:#6E8F7E;color:#fff}
   .legend{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px}
-  .legend .dot{width:8px;height:8px;border-radius:50%;background:#3F7A5E;display:inline-block}
+  .legend .dot{width:8px;height:8px;border-radius:50%;background:#6E8F7E;display:inline-block}
 
   .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
   @media(max-width:1180px){.grid{grid-template-columns:repeat(2,1fr)}}
@@ -129,11 +129,12 @@
   .dark .prompt{background:var(--d-surface);border-color:var(--d-border);color:var(--d-text)}
   .hint{font-size:11px;color:var(--l-text2);text-align:center;margin-top:22px;line-height:1.7}
   .dark .hint{color:var(--d-text2)}
-  .composer{flex:none;display:flex;gap:8px;align-items:center;padding:10px 16px 12px;border-top:1px solid var(--l-border);background:var(--l-bg)}
-  .dark .composer{border-color:var(--d-border);background:var(--d-bg)}
-  .field{flex:1;display:flex;align-items:center;gap:7px;border:1px solid var(--l-border);background:var(--l-surface);border-radius:12px;padding:10px 12px;font-size:11.5px;color:var(--l-text2)}
+  /* No divider line above the composer; input + send are one soft pill row. */
+  .composer{flex:none;display:flex;gap:8px;align-items:center;padding:10px 16px 12px;background:var(--l-bg)}
+  .dark .composer{background:var(--d-bg)}
+  .field{flex:1;display:flex;align-items:center;gap:7px;border:1px solid var(--l-border);background:var(--l-surface);border-radius:22px;padding:10px 14px;font-size:11.5px;color:var(--l-text2)}
   .dark .field{border-color:var(--d-border);background:var(--d-surface);color:var(--d-text2)}
-  .send{width:36px;height:36px;border-radius:11px;background:var(--l-accent);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+  .send{width:36px;height:36px;border-radius:50%;background:var(--l-accent);color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
   .dark .send{background:var(--d-accent);color:#1c1a16}
 
   /* me */
@@ -161,17 +162,30 @@
   .sw i.on{box-shadow:0 0 0 2px var(--l-accent)} .dark .sw i.on{box-shadow:0 0 0 2px var(--d-accent)}
 
   /* reading time card (weekly bars) */
-  .time-card{padding:12px 13px;margin-bottom:2px}
-  .tc-top{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
-  .tc-label{font-size:9.5px;font-weight:650;letter-spacing:.6px;color:var(--l-text2)} .dark .tc-label{color:var(--d-text2)}
-  .tc-total{font-size:19px;font-weight:680;letter-spacing:-.4px}
-  .tc-bars{display:flex;align-items:flex-end;gap:6px;height:62px;padding-bottom:14px;position:relative}
-  .tc-bar{flex:1;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;position:relative}
-  .tc-bar i{width:100%;max-width:16px;border-radius:4px 4px 2px 2px;background:var(--l-accent);display:block}
-  .dark .tc-bar i{background:var(--d-accent)}
-  .tc-bar em{position:absolute;bottom:-13px;font-size:8px;font-style:normal;color:var(--l-text2)} .dark .tc-bar em{color:var(--d-text2)}
-  .tc-foot{font-size:10.5px;color:var(--l-text2);margin-top:16px} .dark .tc-foot{color:var(--d-text2)}
-  .tc-foot .up{color:var(--l-accent);font-weight:650} .dark .tc-foot .up{color:var(--d-accent)}
+  /* Sparkles conversation list */
+  .conv-item{display:flex;align-items:flex-start;gap:9px;padding:11px 12px;border:1px solid var(--l-border);border-radius:12px;background:var(--l-surface);margin-bottom:8px}
+  .dark .conv-item{border-color:var(--d-border);background:var(--d-surface)}
+  .conv-item .ci{flex:1;min-width:0}
+  .conv-item .ct{font-size:12px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .conv-item .cm{font-size:9.5px;color:var(--l-text2);margin-top:3px} .dark .conv-item .cm{color:var(--d-text2)}
+  .conv-item .star{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--l-text2);border:1px solid var(--l-border);flex:none}
+  .dark .conv-item .star{color:var(--d-text2);border-color:var(--d-border)}
+  .conv-item .star.saved{color:var(--l-accent);border-color:var(--l-accent)} .dark .conv-item .star.saved{color:var(--d-accent);border-color:var(--d-accent)}
+  .new-conv{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:10px;border-radius:22px;border:1px dashed var(--l-accent);color:var(--l-accent);font-size:11.5px;font-weight:650;background:transparent}
+  .dark .new-conv{border-color:var(--d-accent);color:var(--d-accent)}
+  .theme-pick{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .theme-pick span{font-size:9px;padding:3px 8px;border-radius:20px;background:var(--l-surface2);color:var(--l-text2)}
+  .dark .theme-pick span{background:var(--d-surface2);color:var(--d-text2)}
+
+  /* Home: a light one-line summary, no big chart. Full chart lives in Me. */
+  .time-line{display:flex;align-items:center;gap:10px;padding:10px 12px;margin-bottom:2px}
+  .spark{display:flex;align-items:flex-end;gap:3px;height:26px;flex:none}
+  .spark i{width:4px;border-radius:2px;background:var(--l-accent);display:block;opacity:.85}
+  .dark .spark i{background:var(--d-accent)}
+  .spark i.dim{opacity:.35}
+  .tl-txt{font-size:11px;color:var(--l-text2);line-height:1.5} .dark .tl-txt{color:var(--d-text2)}
+  .tl-txt b{font-size:14px;color:var(--l-text);font-weight:680} .dark .tl-txt b{color:var(--d-text)}
+  .tl-txt .up{color:var(--l-accent);font-weight:650} .dark .tl-txt .up{color:var(--d-accent)}
   /* recently read row */
   .recent-row{display:flex;align-items:center;gap:9px;margin-bottom:13px}
   .mini-cover{width:34px;height:46px;border-radius:5px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700}
@@ -233,7 +247,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>Reading App · 界面设计（六屏）</h1>
+    <h1>Reading App · 界面设计（七屏）</h1>
     <p class="sub">Tab 已改名 Library / Notes / Sparkles / Me。前三屏是「已落地」+ 设计整合；后三屏（tag 自定义管理、行为分析、书籍推荐）为待落地设计。配色与圆润图标沿用已确认方案。</p>
   </header>
 
@@ -259,19 +273,13 @@
           <div class="scroll">
             <div class="hd"><h2>Library</h2><div class="add">+</div></div>
             <div class="greet">Good evening, Carol ☀</div>
-            <!-- reading time this week vs last -->
-            <div class="card time-card">
-              <div class="tc-top"><span class="tc-label">READING THIS WEEK</span><span class="tc-total">6h 20m</span></div>
-              <div class="tc-bars">
-                <div class="tc-bar"><i style="height:64%"></i><em>M</em></div>
-                <div class="tc-bar"><i style="height:82%"></i><em>T</em></div>
-                <div class="tc-bar"><i style="height:45%"></i><em>W</em></div>
-                <div class="tc-bar"><i style="height:96%"></i><em>T</em></div>
-                <div class="tc-bar"><i style="height:70%"></i><em>F</em></div>
-                <div class="tc-bar"><i style="height:100%"></i><em>S</em></div>
-                <div class="tc-bar"><i style="height:30%"></i><em>S</em></div>
+            <!-- reading time: one light line on home; full chart is in Me -->
+            <div class="card time-line">
+              <div class="spark">
+                <i style="height:60%"></i><i style="height:80%"></i><i style="height:45%"></i>
+                <i class="dim" style="height:95%"></i><i style="height:68%"></i><i style="height:100%"></i><i style="height:30%"></i>
               </div>
-              <div class="tc-foot"><span class="up">↑ 18%</span> vs last week (5h 22m)</div>
+              <div class="tl-txt"><b>6h 20m</b> this week · <span class="up">↑18%</span> vs last<br>Tap Me for the full chart</div>
             </div>
             <!-- recent -->
             <div class="sect" style="margin-top:15px">RECENTLY READ</div>
@@ -297,7 +305,7 @@
       </div>
       <ul class="changes">
         <li><b>已落地:</b>去掉 Add a book 大按钮,只留右上 +</li>
-        <li>读书时长:柱状图 + 与上周对比(↑18%),数字和视觉双通道</li>
+        <li><b>本轮改:</b>大柱状图移到 Me;首页只留迷你趋势 + 一句话,视觉占比大幅降低</li>
         <li>一行 3 本网格 + 最近阅读横排,提高信息密度</li>
       </ul>
     </div>
@@ -350,7 +358,7 @@
     <!-- ============ AI FIND ============ -->
     <div class="cell">
       <div class="cell-head"><span class="cell-title">3 · Sparkles 对话</span><span class="cell-tag">已修复遮挡</span></div>
-      <div class="cell-desc">输入框固定在 tab bar 之上(不再被压住);空态给可点的提问气泡。</div>
+      <div class="cell-desc">输入区脱离滚动层固定在 tab bar 上方;本轮删掉上方横线、输入框与发送键改胶囊状。</div>
       <div class="phone">
         <div class="notch"></div>
         <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
@@ -377,14 +385,60 @@
       </div>
       <ul class="changes">
         <li><b>修复:</b>输入区脱离滚动层,固定在 tab bar 上方,永不被遮挡</li>
+        <li><b>本轮改:</b>删掉输入区上方横线,输入框 + 发送键改胶囊状</li>
         <li>空态从「一句话」变成三个可点提问,降低开口门槛</li>
-        <li>对话式延续:点气泡即发问,可继续追问</li>
+      </ul>
+    </div>
+
+    <!-- ============ SPARKLES · CONVERSATIONS ============ -->
+    <div class="cell">
+      <div class="cell-head"><span class="cell-title">4 · Sparkles 对话列表</span><span class="cell-tag">待实现</span></div>
+      <div class="cell-desc">多个对话各自独立,名字自定义;可把整段对话收藏到 Notes 的主题下。</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
+        <div class="screen">
+          <div class="scroll">
+            <div class="hd"><h2>Sparkles</h2><div class="add">+</div></div>
+            <div class="greet">Your conversations</div>
+            <div class="new-conv">
+              <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px"><path d="M12 5v14M5 12h14"/></svg>
+              New conversation
+            </div>
+            <div class="sect" style="margin-top:16px">RECENT</div>
+            <div class="conv-item">
+              <div class="ci"><div class="ct">Where are my focus notes?</div><div class="cm">6 messages · today</div></div>
+              <div class="star saved">★</div>
+            </div>
+            <div class="theme-pick"><span>saved to · Focus</span></div>
+            <div class="conv-item" style="margin-top:10px">
+              <div class="ci"><div class="ct">AI agents across books</div><div class="cm">4 messages · yesterday</div></div>
+              <div class="star">☆</div>
+            </div>
+            <div class="conv-item">
+              <div class="ci"><div class="ct">Compounding ideas</div><div class="cm">9 messages · Mon</div></div>
+              <div class="star">☆</div>
+            </div>
+            <div class="conv-item">
+              <div class="ci"><div class="ct">Weekly reading recap</div><div class="cm">3 messages · Sun</div></div>
+              <div class="star">☆</div>
+            </div>
+            <div class="hint" style="margin-top:14px">Tap ☆ to save the whole chat into a Notes theme.<br>Rename by tapping the title.</div>
+          </div>
+          <div class="tabs"></div>
+        </div>
+      </div>
+      <ul class="changes">
+        <li>右上角 + / New conversation 新建,点标题可自定义名称</li>
+        <li>每个对话独立保留,按最近时间排列</li>
+        <li>☆ 把整段对话收藏到 Notes 的主题下,双向可追溯</li>
+        <li>标注「待实现」——本轮只出图,确认后再落代码</li>
       </ul>
     </div>
 
     <!-- ============ ME ============ -->
     <div class="cell">
-      <div class="cell-head"><span class="cell-title">4 · Me 我的</span><span class="cell-tag">清晰分组</span></div>
+      <div class="cell-head"><span class="cell-title">5 · Me 我的</span><span class="cell-tag">清晰分组</span></div>
       <div class="cell-desc">按 Appearance / AI / Sync / Data 分组,设置项不再散落一屏。</div>
       <div class="phone">
         <div class="notch"></div>
@@ -413,7 +467,7 @@
               <div class="gtitle">APPEARANCE</div>
               <div class="card rows">
                 <div class="row"><div class="rlabel">Theme</div><div class="mini-seg"><span>System</span><span class="on">Light</span><span>Dark</span></div></div>
-                <div class="row"><div class="rlabel">Accent</div><div class="sw"><i style="background:#3F7A5E" class="on"></i><i style="background:#b98a5a"></i><i style="background:#7a7fa8"></i><i style="background:#b4493f"></i></div></div>
+                <div class="row"><div class="rlabel">Accent</div><div class="sw"><i style="background:#6E8F7E" class="on"></i><i style="background:#B08B6E"></i><i style="background:#71879B"></i><i style="background:#9A8098"></i><i style="background:#B58485"></i></div></div>
                 <div class="row"><div class="rlabel">Font</div><div class="val">PingFang ›</div></div>
               </div>
             </div>
@@ -422,6 +476,13 @@
               <div class="card rows">
                 <div class="row"><div class="rlabel">DeepSeek</div><div class="val accent">● Ready</div></div>
                 <div class="row"><div class="rlabel">Test connection</div><div class="val">›</div></div>
+              </div>
+            </div>
+            <div class="group">
+              <div class="gtitle">NOTIFICATIONS</div>
+              <div class="card rows">
+                <div class="row"><div class="rlabel">New theme alerts</div><div class="mini-seg"><span class="on">Off</span><span>When found</span><span>Daily</span></div></div>
+                <div class="row"><div class="rlabel">Permission</div><div class="val">Enable ›</div></div>
               </div>
             </div>
             <div class="group">
@@ -444,7 +505,7 @@
 
     <!-- ============ SPARKLES · INSIGHTS ============ -->
     <div class="cell">
-      <div class="cell-head"><span class="cell-title">5 · Sparkles 行为分析</span><span class="cell-tag">待实现</span></div>
+      <div class="cell-head"><span class="cell-title">6 · Sparkles 行为分析</span><span class="cell-tag">待实现</span></div>
       <div class="cell-desc">AI 分析你的读书行为：哪本笔记最多、读得最快、哪本弃读了。</div>
       <div class="phone">
         <div class="notch"></div>
@@ -475,7 +536,7 @@
 
     <!-- ============ SPARKLES · RECOMMENDATIONS ============ -->
     <div class="cell">
-      <div class="cell-head"><span class="cell-title">6 · Sparkles 书籍推荐</span><span class="cell-tag">待实现</span></div>
+      <div class="cell-head"><span class="cell-title">7 · Sparkles 书籍推荐</span><span class="cell-tag">待实现</span></div>
       <div class="cell-desc">按书目 + 读书行为推荐，每本带 AI 概述、大纲、网络热评。</div>
       <div class="phone">
         <div class="notch"></div>
@@ -535,7 +596,7 @@
     <div class="tab"><span class="iconwrap"><svg ${S}><path d="M12 3.3c.55 4.05 2.15 5.65 6.2 6.2-4.05.55-5.65 2.15-6.2 6.2-.55-4.05-2.15-5.65-6.2-6.2 4.05-.55 5.65-2.15 6.2-6.2Z"/><path d="M17.9 15.1c.2 1.5.8 2.1 2.3 2.3-1.5.2-2.1.8-2.3 2.3-.2-1.5-.8-2.1-2.3-2.3 1.5-.2 2.1-.8 2.3-2.3Z"/></svg></span><span>Sparkles</span></div>
     <div class="tab"><span class="iconwrap"><svg ${S}><circle cx="12" cy="8.4" r="3.6"/><path d="M5.6 20.1c.55-3.4 3.2-5.6 6.4-5.6s5.85 2.2 6.4 5.6"/></svg></span><span>Me</span></div>`;
   // assign correct active tab per cell
-  const actives = [0,1,2,3,2,2];
+  const actives = [0,1,2,2,3,2,2];
   document.querySelectorAll('.tabs').forEach((bar,i)=>{
     bar.innerHTML = tabHTML;
     const tabs = bar.querySelectorAll('.tab');

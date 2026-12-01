@@ -18,9 +18,9 @@
     padding:40px 18px 80px;
   }
   .wrap{max-width:900px;margin:0 auto}
-  header{margin-bottom:30px}
+  header{margin-bottom:26px}
   h1{font-size:27px;font-weight:650;letter-spacing:-.5px;margin-bottom:8px}
-  .lead{font-size:13.5px;color:var(--muted);line-height:1.75;max-width:660px}
+  .lead{font-size:13.5px;color:var(--muted);line-height:1.75;max-width:680px}
   .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--muted)}
   .legend span{display:flex;align-items:center;gap:6px}
   .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
@@ -35,6 +35,7 @@
   .row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
   .t{font-size:13.5px;font-weight:550}
   .note{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.7}
+  .note b{color:var(--ink);font-weight:600}
   .pill{flex:none;font-size:10.5px;padding:3px 9px;border-radius:20px;white-space:nowrap;font-weight:550}
   .pill.done{color:var(--done);background:var(--done-bg)}
   .pill.part{color:var(--part);background:var(--part-bg)}
@@ -44,7 +45,9 @@
   .callout{background:#fdf8ee;border:1px solid #ecdfc6;border-radius:12px;padding:15px 17px;margin:22px 0}
   .callout h3{font-size:13px;color:#8a6533;margin-bottom:7px}
   .callout p{font-size:12.5px;color:#7b6a4d;line-height:1.75}
+  .callout p + p{margin-top:8px}
   .callout code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#f3ebdb;padding:1px 5px;border-radius:4px}
+  .callout ol{margin:6px 0 0 18px;font-size:12.5px;color:#7b6a4d;line-height:1.8}
 
   footer{margin-top:40px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.9}
   @media(max-width:560px){
@@ -59,184 +62,203 @@
   <header>
     <h1>需求落地对照表</h1>
     <p class="lead">
-      依据 1.md / 2.md / 3.md 与全部对话逐条核对。分三类：<b>已落地</b>（现在就能点、能看到的）、
-      <b>部分落地</b>（做了但受纯静态网页的硬限制）、<b>未落地</b>（需要你先定方向再动手）。
+      依据 1.md / 2.md / 3.md / 4.md 与全部对话逐条核对。分四类：<b>已落地</b>（现在就能点、能看到的）、
+      <b>部分落地</b>（做了，但受纯静态网页的硬边界）、<b>已决定并落地</b>（你这一轮定了方向，我照着做了）、
+      <b>已决定不做</b>。
     </p>
     <div class="legend">
       <span><i class="dot a"></i>已落地</span>
       <span><i class="dot b"></i>部分落地 / 有硬边界</span>
-      <span><i class="dot c"></i>未落地 · 待你确定</span>
+      <span><i class="dot c"></i>已决定不做</span>
     </div>
   </header>
+
+  <h2>零、本轮 4.md 七条 <span class="n">2026-12-01 14:00 后的改动</span></h2>
+
+  <div class="item"><div class="idx">1</div><div>
+    <div class="row"><div class="t">Move 到 folder：可选已有 + 新建，不再手填</div><span class="pill done">已落地</span></div>
+    <div class="note">批量 Move 和单本 Move 都换成了同一个选择器：列出全部文件夹，点一下即移；底部 <b>+ New folder</b> 就地新建再移。手打名字会打错字、还会悄悄生成一个错文件夹，这条路已经关掉。</div>
+  </div></div>
+
+  <div class="item"><div class="idx">2</div><div>
+    <div class="row"><div class="t">书籍长按 → 分类 / 删除</div><span class="pill done">已落地</span></div>
+    <div class="note">长按 0.5 秒弹出书籍面板，四个页签：<b>Tags / Folder / Details / AI</b>，底部有 <b>Delete this book</b>（会二次确认，笔记一起删）。桌面端右键同样生效。</div>
+  </div></div>
+
+  <div class="item"><div class="idx">3</div><div>
+    <div class="row"><div class="t">把已导入的书做一次 AI 分类</div><span class="pill done">已落地</span></div>
+    <div class="note">Library 里新增 <b>AI sort folders</b> 按钮，进度会显示 <code>3/25</code>。这里有个历史遗留：AI 自动分类此前只在「导入那一刻」触发，所以旧书永远停在 Literature。如果一本都没分成功，会明确告诉你「AI 返回为空，去 Me → Test AI」。</div>
+  </div></div>
+
+  <div class="item"><div class="idx">4</div><div>
+    <div class="row"><div class="t">Sparkles 底部对话框常驻</div><span class="pill done">已落地</span></div>
+    <div class="note">输入框现在固定在 Tab 栏上方，无论在看对话、看历史、还是看推荐，都在。之前「整页空白」的真实原因是输入框用了绝对定位却没有定位父级，被 Tab 栏盖住。</div>
+  </div></div>
+
+  <div class="item"><div class="idx">5</div><div>
+    <div class="row"><div class="t">AI Find 改名 Sparkles</div><span class="pill done">已落地</span></div>
+    <div class="note">页内标题、副标题一并改掉，和 Tab 名一致。</div>
+  </div></div>
+
+  <div class="item"><div class="idx">6</div><div>
+    <div class="row"><div class="t">AI 到底为什么用不了</div><span class="pill done">已定位</span></div>
+    <div class="note">你的截图已经给出答案：<b>HTTP 402 · Insufficient Balance</b>。key 是对的（错了会是 401）、地址是通的、模型也认了，是 <b>DeepSeek 账户余额为 0</b>。现在报错会直接翻译成这句话。两条路：去 DeepSeek 充值，或在 Me → AI Provider 里 <b>+ Add another API</b> 换一家（智谱 GLM-4-Flash、Qwen-Plus 都有免费额度）。</div>
+  </div></div>
+
+  <div class="item"><div class="idx">7</div><div>
+    <div class="row"><div class="t">21–24 要往前走，分别缺什么</div><span class="pill part">见下文</span></div>
+    <div class="note">放在「二、部分落地」里逐条写清前置条件。</div>
+  </div></div>
 
   <h2>一、已落地 <span class="n">现在就能验证</span></h2>
 
   <div class="item"><div class="idx">1</div><div>
     <div class="row"><div class="t">首页本周阅读时长（含与上周对比）</div><span class="pill done">已落地</span></div>
-    <div class="note">数据是真的：每次阅读按天写入日志，旧数据首次升级自动迁移。柱状图已按 2.md 从首页移除，只留文字说明。<span class="src">1.md 1.1 · 2.md 3</span></div>
+    <div class="note">数据是真的：每次阅读按天写入日志，旧数据首次升级自动迁移。柱状图已按 2.md 从首页移除，只留文字。<span class="src">1.md 1.1 · 2.md 3</span></div>
   </div></div>
 
   <div class="item"><div class="idx">2</div><div>
-    <div class="row"><div class="t">去掉首页 Paste 大按钮</div><span class="pill done">已落地</span></div>
-    <div class="note">粘贴入口收进空状态，主入口只留右上角 ＋。<span class="src">1.md 1.2</span></div>
+    <div class="row"><div class="t">首页去掉 Paste 大按钮 / 一行三本 / 最近阅读</div><span class="pill done">已落地</span></div>
+    <div class="note">粘贴入口收进空状态；书目三列网格；最近阅读横向滑动，按最后打开时间排。<span class="src">1.md 1.2–1.5</span></div>
   </div></div>
 
   <div class="item"><div class="idx">3</div><div>
-    <div class="row"><div class="t">首页书目一行三本</div><span class="pill done">已落地</span></div>
-    <div class="note">网格布局，封面比例统一。<span class="src">1.md 1.3</span></div>
+    <div class="row"><div class="t">文件夹长按编辑 + 自定义新增</div><span class="pill done">已落地</span></div>
+    <div class="note">长按弹出重命名 / 删除；删除后书不会变成孤儿，回落到 Literature。<span class="src">1.md 1.4</span></div>
   </div></div>
 
   <div class="item"><div class="idx">4</div><div>
-    <div class="row"><div class="t">文件夹长按编辑 + 自定义新增</div><span class="pill done">已落地</span></div>
-    <div class="note">长按弹出重命名 / 删除，另可新建自定义文件夹。<span class="src">1.md 1.4</span></div>
+    <div class="row"><div class="t">Tag 自定义（书籍 / 主题 / 笔记）</div><span class="pill done">已落地</span></div>
+    <div class="note">书籍可自由增删 tag；主题可「+ tag」；两者都参与筛选。<span class="src">1.md 2.1 · 3.md 8</span></div>
   </div></div>
 
   <div class="item"><div class="idx">5</div><div>
-    <div class="row"><div class="t">最近阅读区</div><span class="pill done">已落地</span></div>
-    <div class="note">按最后打开时间排序，横向滑动。<span class="src">1.md 1.5</span></div>
+    <div class="row"><div class="t">Me 页周 / 月 / 年时长柱状图</div><span class="pill done">已落地</span></div>
+    <div class="note">三档切换，柱数 7 / 12 / 6，全部基于真实日志聚合。<span class="src">1.md 3.1</span></div>
   </div></div>
 
   <div class="item"><div class="idx">6</div><div>
-    <div class="row"><div class="t">Tag 自定义（书籍 / 主题 / 笔记）</div><span class="pill done">已落地</span></div>
-    <div class="note">书籍详情可自由增删 tag；主题可「+ tag」；两者都参与筛选。<span class="src">1.md 2.1 · 3.md 8</span></div>
+    <div class="row"><div class="t">四个 Tab 改名 + 圆润图标 + 主题色</div><span class="pill done">已落地</span></div>
+    <div class="note">Library / Notes / Sparkles / Me；主题色走运行时 rgba 计算，避开老 Safari 不支持的 <code>color-mix()</code>。<span class="src">1.md 3.2 · 4</span></div>
   </div></div>
 
   <div class="item"><div class="idx">7</div><div>
-    <div class="row"><div class="t">Me 页周 / 月 / 年时长对比图</div><span class="pill done">已落地</span></div>
-    <div class="note">可切换三档，柱数分别 7 / 12 / 6，全部基于真实日志聚合。<span class="src">1.md 3.1</span></div>
+    <div class="row"><div class="t">导入 / 首开 / 读完 三个时间戳</div><span class="pill done">已落地</span></div>
+    <div class="note">书籍 Details 里直接显示，同时写进导出的 .md 头部。<span class="src">1.md 5</span></div>
   </div></div>
 
   <div class="item"><div class="idx">8</div><div>
-    <div class="row"><div class="t">主题色切换修好</div><span class="pill done">已落地</span></div>
-    <div class="note">根因是旧 Safari 不支持 <code>color-mix()</code>，改为运行时计算 rgba。现为莫兰迪五色。<span class="src">1.md 3.2 · 2.md 2</span></div>
+    <div class="row"><div class="t">首页搜索 + 批量管理</div><span class="pill done">已落地</span></div>
+    <div class="note">Move / Delete 之前点了没反应，不是没写逻辑，是 iframe 里原生 <code>confirm/prompt</code> 被静默屏蔽。已换成应用内弹窗。<span class="src">3.md 1 · 2</span></div>
   </div></div>
 
   <div class="item"><div class="idx">9</div><div>
-    <div class="row"><div class="t">四个 Tab 改名 + 圆润图标</div><span class="pill done">已落地</span></div>
-    <div class="note">Library / Notes / Sparkles / Me。<span class="src">1.md 4</span></div>
+    <div class="row"><div class="t">多套 API 可切换，DeepSeek 预填</div><span class="pill done">已落地</span></div>
+    <div class="note">可增删命名配置、随时切换；写入串行化，避免边打字边存把 key 截半。<span class="src">3.md 6</span></div>
   </div></div>
 
   <div class="item"><div class="idx">10</div><div>
-    <div class="row"><div class="t">导入 / 首开 / 读完 三个时间戳</div><span class="pill done">已落地</span></div>
-    <div class="note">书籍详情里直接显示，同时写入导出的 .md 头部。<span class="src">1.md 5 · 3.md 8</span></div>
+    <div class="row"><div class="t">划词问 AI / 解释 / 翻译 / 收藏，不触发全屏</div><span class="pill done">已落地</span></div>
+    <div class="note">自绘选区，长按选词，抬手弹菜单；左右轻点翻页与划词互不打架。<span class="src">前期讨论</span></div>
   </div></div>
 
   <div class="item"><div class="idx">11</div><div>
-    <div class="row"><div class="t">导入后 AI 自动分类</div><span class="pill done">已落地（本轮修复）</span></div>
-    <div class="note">之前一直没生效：分类函数读的是旧版单 key 字段，多套 API 上线后它就永远静默失败。现已改为读当前生效的 API。<span class="src">2.md 1</span></div>
+    <div class="row"><div class="t">主题关联发现（Discover）</div><span class="pill done">已落地</span></div>
+    <div class="note">AI 找出互证 / 冲突 / 因果 / 递进 / 同一说法，落成真实主题，可筛选、可改名、可加 tag。<span class="src">前期讨论</span></div>
   </div></div>
 
   <div class="item"><div class="idx">12</div><div>
-    <div class="row"><div class="t">首页搜索 + 批量管理</div><span class="pill done">已落地（本轮修复）</span></div>
-    <div class="note">Move / Delete 之前点了没反应——不是没写逻辑，是浏览器在 iframe 里静默屏蔽了原生 <code>confirm/prompt</code>。现已换成应用内弹窗，实测可移动、可删除。<span class="src">3.md 1 · 3.md 2</span></div>
+    <div class="row"><div class="t">备份与恢复（跨链接搬数据）</div><span class="pill done">已落地</span></div>
+    <div class="note">两个域名是两个独立数据库，靠 Me 页导出 JSON / 导入合并搬运，重复导入不会重复。<span class="src">本轮前</span></div>
   </div></div>
 
   <div class="item"><div class="idx">13</div><div>
-    <div class="row"><div class="t">多套 API 可切换，DeepSeek 预填</div><span class="pill done">已落地</span></div>
-    <div class="note">可增删命名配置、随时切换；旧 key 自动迁移，不用重填。<span class="src">3.md 6</span></div>
+    <div class="row"><div class="t">AI 概述 / 大纲自动生成</div><span class="pill done">已落地</span></div>
+    <div class="note">函数早就写好，但只挂在一个手动按钮上，字段才一直是空的。现在导入后自动后台生成。<span class="src">1.md 5</span></div>
   </div></div>
 
   <div class="item"><div class="idx">14</div><div>
-    <div class="row"><div class="t">划词问 AI / 解释 / 翻译 / 收藏</div><span class="pill done">已落地</span></div>
-    <div class="note">自绘选区，长按选词，抬手弹菜单，不触发 iOS 原生全选。<span class="src">前期讨论</span></div>
+    <div class="row"><div class="t">AI 报错说人话</div><span class="pill done">已落地</span></div>
+    <div class="note">带上模型、完整端点、HTTP 状态、服务商原话；401 / 402 / 404 / 429 各有独立解释，并提示「key 是不是在另一条链接上」。</div>
   </div></div>
 
-  <div class="item"><div class="idx">15</div><div>
-    <div class="row"><div class="t">翻页：轻点左右 + 滑动 + 键盘</div><span class="pill done">已落地</span></div>
-    <div class="note">左 30% 上一页、右 30% 下一页，中间留空避免误触划词。<span class="src">本轮</span></div>
-  </div></div>
-
-  <div class="item"><div class="idx">16</div><div>
-    <div class="row"><div class="t">主题关联发现（Discover）</div><span class="pill done">已落地</span></div>
-    <div class="note">AI 找出互证 / 冲突 / 因果 / 递进 / 同一说法，落成真实主题。<span class="src">前期讨论</span></div>
-  </div></div>
-
-  <div class="item"><div class="idx">17</div><div>
-    <div class="row"><div class="t">备份与恢复（跨链接搬数据）</div><span class="pill done">已落地</span></div>
-    <div class="note">两个域名是两个独立数据库，靠 Me 页导出 JSON / 导入合并来搬运，重复导入不会重复。<span class="src">本轮</span></div>
-  </div></div>
-
-  <div class="item"><div class="idx">18</div><div>
-    <div class="row"><div class="t">Sparkles 空白页</div><span class="pill done">已落地（本轮修复）</span></div>
-    <div class="note">输入框用了绝对定位却没有定位父级，被 Tab 栏盖住了。现在固定在 Tab 栏上方，另加三个可直接点的示例问题。<span class="src">本轮</span></div>
-  </div></div>
-
-  <div class="item"><div class="idx">19</div><div>
-    <div class="row"><div class="t">AI 概述 / 大纲自动生成</div><span class="pill done">已落地（本轮接通）</span></div>
-    <div class="note">函数早就写好了，但只挂在一个手动按钮上，所以字段一直是空的。现在导入后会后台自动生成；失败静默，仍可在书里手动重试。<span class="src">1.md 5 · 3.md 8</span></div>
-  </div></div>
-
-  <div class="item"><div class="idx">20</div><div>
-    <div class="row"><div class="t">AI 自检会说清失败原因</div><span class="pill done">已落地（本轮）</span></div>
-    <div class="note">现在报错会带上模型、完整端点、HTTP 状态和服务商原话，还会提示「这个 key 是不是存在另一条链接上」。<span class="src">本轮</span></div>
-  </div></div>
-
-  <h2>二、部分落地 <span class="n">受纯静态网页的硬限制</span></h2>
+  <h2>二、部分落地 <span class="n">21–24：每条都要你先点头才能再往前一步</span></h2>
 
   <div class="item"><div class="idx">21</div><div>
     <div class="row"><div class="t">Obsidian 同步</div><span class="pill part">部分</span></div>
-    <div class="note">Sync now 是<b>真导出</b>：每本书一个 .md、主题汇总一个 themes.md。Chrome/Edge 可选目录直接写入；Safari 只能逐个下载。它<b>不是</b>双向自动同步——静态网页无权持续读写你 Mac 上的文件夹。</div>
+    <div class="note">现状：Sync now 是<b>真导出</b>——每本书一个 .md、主题汇总一个 themes.md。Chrome/Edge 可选目录直接写入；Safari 逐个下载。<br>
+    <b>要再往前一步，只能在三条里选：</b>① 桌面端用 File System Access 记住目录（已支持，但每次仍需点一次授权）；② iOS 上建一个「快捷指令」，把 Downloads 里的 .md 自动移到 Obsidian 的 vault 目录（可全自动，需要你建一次快捷指令，我可以写好步骤）；③ 起后端做真双向（推翻「纯本地、Mac 不用常开」）。<br>
+    <b>静态网页无权持续读写你 Mac 上的文件夹</b>，这不是没做，是平台不给。</div>
   </div></div>
 
   <div class="item"><div class="idx">22</div><div>
     <div class="row"><div class="t">网络热评 / 评分</div><span class="pill part">部分</span></div>
-    <div class="note">接的是 Open Library 公开数据：真实评分、评分人数、简介、初版年份。不是中文社区的书评内容——没有稳定且合法的免费中文书评接口。</div>
+    <div class="note">现状：接的是 Open Library 公开数据——真实评分、评分人数、简介、初版年份。<br>
+    <b>要中文书评，需要你先选：</b>① 接受 Open Library（英文书准，中文书少）；② 加 Google Books API（中文书目多些，评分仍稀）；③ 抓豆瓣（无公开 API，随时被封且不合规，我不建议）。没有「稳定且合法」的免费中文书评接口，这一条是内容源的问题，不是代码问题。</div>
   </div></div>
 
   <div class="item"><div class="idx">23</div><div>
     <div class="row"><div class="t">AI「打开即用」</div><span class="pill part">部分</span></div>
-    <div class="note">地址和模型已预填，你只需填一次 key。纯静态页面不能内置密钥——页面是公开的，谁打开都能看到，等于把 key 公开送人。</div>
+    <div class="note">现状：地址和模型已预填，你只需填一次 key。<br>
+    <b>要免填 key，必须有一个后端替你保管密钥</b>（Cloudflare Worker / Vercel 函数，免费额度够个人用）。代价：key 放在服务端，有被刷的风险，需要设额度上限。纯静态页面不能内置密钥——页面是公开的，谁打开都能看到，等于把 key 送人。<b>要这条就点头，我给你搭。</b></div>
   </div></div>
 
   <div class="item"><div class="idx">24</div><div>
     <div class="row"><div class="t">主题联想通知</div><span class="pill part">部分</span></div>
-    <div class="note">off / 即时 / 每日 三档已落地。但只在 App 打开时触发；iOS 上的静态网页做不到后台推送。</div>
+    <div class="note">现状：off / 即时 / 每日 三档已落地，但只在 App 打开时触发。<br>
+    <b>要真后台推送，需要：</b>PWA 加到主屏 + Web Push 订阅 + 一个推送服务端（iOS 16.4+ 才支持，且必须「添加到主屏幕」）。或者退一步——改成每周固定提醒来翻一翻新主题（这条不需要后端，我可以直接建）。</div>
   </div></div>
 
-  <h2>三、未落地 <span class="n">需要你先定方向</span></h2>
+  <h2>三、已决定并落地 <span class="n">25–29：你这一轮定了方向</span></h2>
 
   <div class="item"><div class="idx">25</div><div>
-    <div class="row"><div class="t">AI 读书行为分析</div><span class="pill todo">待定</span></div>
-    <div class="note">哪本笔记最多、哪本读得最快、哪本弃读了。数据现在都齐（时长 / 时间戳 / 进度 / 笔记数），只差一个分析页。<b>卡在：放 Sparkles 还是 Me？</b></div>
+    <div class="row"><div class="t">AI 读书行为分析 → 放 Me</div><span class="pill done">已落地</span></div>
+    <div class="note">Me 页新增 <b>READING BEHAVIOUR</b>：连续阅读天数、最常读的那天、笔记总数；下面三行是「标注最多的是哪本 / 最快读完的是哪本 / 半途停在哪几本（进度 2%–50%、14 天没动）」。底部按钮让 AI 读这组数字给一句判断和一个建议。全部来自本地真实数据，不编。</div>
   </div></div>
 
   <div class="item"><div class="idx">26</div><div>
-    <div class="row"><div class="t">AI 书籍推荐</div><span class="pill todo">待定</span></div>
-    <div class="note">按你的书目和行为推荐，并带上概述大纲与评分。设计稿已有。<b>卡在：推荐来源用 AI 自由生成，还是先查 Open Library 再让 AI 排序？</b></div>
+    <div class="row"><div class="t">AI 书籍推荐 → 先查 Open Library</div><span class="pill done">已落地</span></div>
+    <div class="note">顺序按你定的：先用你的 tag 和文件夹当 subject、用你读过的作者查 <b>Open Library</b>，拿到真实书目 + 真实评分；再让 AI 只做两件事——排序、写一句理由。所以 <b>AI 没余额时推荐照样出得来</b>，只是没有理由那一行。入口在 Sparkles 右上角 ✦。</div>
   </div></div>
 
   <div class="item"><div class="idx">27</div><div>
-    <div class="row"><div class="t">Sparkles 多对话</div><span class="pill todo">待定</span></div>
-    <div class="note">新建对话、自定义名称、对话列表、把对话收藏到 Notes 的主题下。只在设计稿。<b>卡在：对话要不要持久化存储（会占用本地空间）？</b></div>
+    <div class="row"><div class="t">Sparkles 多对话：默认存储 + 可清理</div><span class="pill done">已落地</span></div>
+    <div class="note">每条对话自动存本地（新开了一张表，不动你已有的书和笔记）；可新建、自动用第一句当标题、可星标收藏、可单条删除。清理按你定的两个维度：<b>时间</b>（7 / 30 / 90 天 / 全部）＋ <b>是否保护收藏</b>，清理前有二次确认。</div>
   </div></div>
 
   <div class="item"><div class="idx">28</div><div>
-    <div class="row"><div class="t">推荐书收藏 + 首页 New for you</div><span class="pill todo">待定</span></div>
-    <div class="note">收藏推荐书后进首页推荐位。只在设计稿，依赖第 26 条先落地。</div>
+    <div class="row"><div class="t">推荐书收藏 + 首页 New for you</div><span class="pill done">已落地</span></div>
+    <div class="note">推荐条目点 <b>Save to library list</b>，首页就多一行 <b>New for you</b>（封面 + 评分 + 年份），再点一次可取消收藏。</div>
   </div></div>
 
   <div class="item"><div class="idx">29</div><div>
-    <div class="row"><div class="t">复习机制（间隔重复）</div><span class="pill todo">待定</span></div>
-    <div class="note">按笔记生成复习卡片、到期提醒。<b>卡在：你要的是「重读原文」还是「卡片自测」？</b></div>
+    <div class="row"><div class="t">复习机制 → 重读原文，支持加新笔记</div><span class="pill done">已落地</span></div>
+    <div class="note">Notes 顶部 <b>↺ Review</b>：把原文段落调出来，你标过的那句高亮在句子中间（前后各带一句上下文），下面是当时写的旧笔记，再下面是一个空输入框——<b>重新写一遍</b>。保存会生成一条新笔记并保留旧的，不会覆盖；跳过则只标记为已复习。这就是「间隔重复」在这里该有的样子：重读原文，而不是背卡片。</div>
   </div></div>
 
+  <h2>四、已决定不做 <span class="n">30</span></h2>
+
   <div class="item"><div class="idx">30</div><div>
-    <div class="row"><div class="t">多设备自动云同步</div><span class="pill todo">待定</span></div>
-    <div class="note">目前靠手动导出/导入 JSON。<b>卡在：要真自动同步就得引入后端账号体系，这会推翻「纯本地、Mac 不用常开」的前提。</b></div>
+    <div class="row"><div class="t">多设备自动云同步 → 改回手动</div><span class="pill todo">不做自动</span></div>
+    <div class="note">按你的决定：手动 Sync，不做后端账号体系（那会推翻「纯本地、Mac 不用常开」）。<b>手机上的文件到底落在哪：</b>iPhone 用 Safari 点 Sync now，每个 .md 会下到「文件」App → 浏览 → <b>我的 iPhone</b>（或 iCloud Drive）→ <b>Downloads</b>；用 Chrome iOS 也一样落 Downloads；Android Chrome 落设备 Download 文件夹。文件名就是 <code>书名.md</code>，重名会覆盖。<br><b>每周提醒已建好</b>：每周日 20:00 提醒你同步，附三步操作。</div>
   </div></div>
 
   <div class="callout">
-    <h3>关于「API key 填了为什么不行」</h3>
-    <p>
-      三个可能，按概率排：<b>① key 存在了另一条链接上</b>——GitHub 和 WorkBuddy 是两个域名，本地数据库彼此独立，在 A 填的 key 到 B 就是不存在的；
-      <b>② 保存时被旧值覆盖</b>——原来每敲一个字符就写一次库，慢的那次可能最后落盘，把完整 key 截成半截（已修：写入串行化）；
-      <b>③ key 本身无效或过期</b>。
-      现在去 Me 页点 <b>Test AI</b>，它会直接告诉你属于哪一种：会显示模型名、端点、HTTP 状态和服务商原文，key 那一栏下方也会标出「这个 key 是否存在于当前链接」。
-    </p>
+    <h3>关于「API key 填了为什么不行」——本轮已结案</h3>
+    <p>不是 key、不是跨域、不是代码。你截图里那句是服务商的原话：<code>HTTP 402 · Insufficient Balance</code>。意思是 <b>认证通过、地址正确、账户没钱</b>。</p>
+    <p>判断顺序（现在报错会自己告诉你停在哪一步）：</p>
+    <ol>
+      <li><b>401 / 403</b> → key 不对，或 key 存在了另一条链接上（GitHub 与 WorkBuddy 是两个独立数据库）。</li>
+      <li><b>402</b> → 账户余额为 0，充值或在 Me 里加第二套 API 切换。</li>
+      <li><b>404</b> → 模型名写错（比如把 deepseek-chat 写成 deepseek）。</li>
+      <li><b>429</b> → 限流，等一分钟。</li>
+    </ol>
+    <p>顺带一个副作用要提醒你：<b>余额为 0 期间，导入后的自动归类、自动概述、主题发现、推荐排序全都不会生效</b>——它们都走同一个 key。所以「AI 分类没落地」和「AI 用不了」是同一条根因。</p>
   </div>
 
   <footer>
-    对照表随代码一起更新 · 最近一次：2026-12-01
+    对照表随代码一起更新 · 最近一次：2026-12-01 14:30<br>
+    线上：carolllllgao.github.io/reading · 代码已同步
   </footer>
 </div>
 </body>

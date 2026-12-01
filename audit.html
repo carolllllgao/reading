@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read · 需求落地对照表</title>
+<style>
+  :root{
+    --bg:#f2efe8; --card:#fffdf8; --ink:#23211d; --muted:#6f6a60; --line:#e2ddd1;
+    --done:#3F7A5E; --done-bg:rgba(63,122,94,.10);
+    --part:#9A7B4F; --part-bg:rgba(154,123,79,.12);
+    --todo:#8d5d5e; --todo-bg:rgba(141,93,94,.10);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.6; -webkit-font-smoothing:antialiased;
+    padding:40px 18px 80px;
+  }
+  .wrap{max-width:900px;margin:0 auto}
+  header{margin-bottom:30px}
+  h1{font-size:27px;font-weight:650;letter-spacing:-.5px;margin-bottom:8px}
+  .lead{font-size:13.5px;color:var(--muted);line-height:1.75;max-width:660px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:12px;color:var(--muted)}
+  .legend span{display:flex;align-items:center;gap:6px}
+  .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  .dot.a{background:var(--done)} .dot.b{background:var(--part)} .dot.c{background:var(--todo)}
+
+  h2{font-size:14px;font-weight:650;letter-spacing:.04em;margin:34px 0 12px;display:flex;align-items:center;gap:9px}
+  h2 .n{font-size:11px;color:var(--muted);font-weight:500;letter-spacing:0}
+
+  .item{display:grid;grid-template-columns:26px 1fr;gap:10px 12px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:13px 15px;margin-bottom:9px}
+  .idx{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+  .row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+  .t{font-size:13.5px;font-weight:550}
+  .note{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.7}
+  .pill{flex:none;font-size:10.5px;padding:3px 9px;border-radius:20px;white-space:nowrap;font-weight:550}
+  .pill.done{color:var(--done);background:var(--done-bg)}
+  .pill.part{color:var(--part);background:var(--part-bg)}
+  .pill.todo{color:var(--todo);background:var(--todo-bg)}
+  .src{font-size:10.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+  .callout{background:#fdf8ee;border:1px solid #ecdfc6;border-radius:12px;padding:15px 17px;margin:22px 0}
+  .callout h3{font-size:13px;color:#8a6533;margin-bottom:7px}
+  .callout p{font-size:12.5px;color:#7b6a4d;line-height:1.75}
+  .callout code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;background:#f3ebdb;padding:1px 5px;border-radius:4px}
+
+  footer{margin-top:40px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.9}
+  @media(max-width:560px){
+    body{padding:26px 13px 60px}
+    h1{font-size:22px}
+    .item{padding:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>需求落地对照表</h1>
+    <p class="lead">
+      依据 1.md / 2.md / 3.md 与全部对话逐条核对。分三类：<b>已落地</b>（现在就能点、能看到的）、
+      <b>部分落地</b>（做了但受纯静态网页的硬限制）、<b>未落地</b>（需要你先定方向再动手）。
+    </p>
+    <div class="legend">
+      <span><i class="dot a"></i>已落地</span>
+      <span><i class="dot b"></i>部分落地 / 有硬边界</span>
+      <span><i class="dot c"></i>未落地 · 待你确定</span>
+    </div>
+  </header>
+
+  <h2>一、已落地 <span class="n">现在就能验证</span></h2>
+
+  <div class="item"><div class="idx">1</div><div>
+    <div class="row"><div class="t">首页本周阅读时长（含与上周对比）</div><span class="pill done">已落地</span></div>
+    <div class="note">数据是真的：每次阅读按天写入日志，旧数据首次升级自动迁移。柱状图已按 2.md 从首页移除，只留文字说明。<span class="src">1.md 1.1 · 2.md 3</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">2</div><div>
+    <div class="row"><div class="t">去掉首页 Paste 大按钮</div><span class="pill done">已落地</span></div>
+    <div class="note">粘贴入口收进空状态，主入口只留右上角 ＋。<span class="src">1.md 1.2</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">3</div><div>
+    <div class="row"><div class="t">首页书目一行三本</div><span class="pill done">已落地</span></div>
+    <div class="note">网格布局，封面比例统一。<span class="src">1.md 1.3</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">4</div><div>
+    <div class="row"><div class="t">文件夹长按编辑 + 自定义新增</div><span class="pill done">已落地</span></div>
+    <div class="note">长按弹出重命名 / 删除，另可新建自定义文件夹。<span class="src">1.md 1.4</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">5</div><div>
+    <div class="row"><div class="t">最近阅读区</div><span class="pill done">已落地</span></div>
+    <div class="note">按最后打开时间排序，横向滑动。<span class="src">1.md 1.5</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">6</div><div>
+    <div class="row"><div class="t">Tag 自定义（书籍 / 主题 / 笔记）</div><span class="pill done">已落地</span></div>
+    <div class="note">书籍详情可自由增删 tag；主题可「+ tag」；两者都参与筛选。<span class="src">1.md 2.1 · 3.md 8</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">7</div><div>
+    <div class="row"><div class="t">Me 页周 / 月 / 年时长对比图</div><span class="pill done">已落地</span></div>
+    <div class="note">可切换三档，柱数分别 7 / 12 / 6，全部基于真实日志聚合。<span class="src">1.md 3.1</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">8</div><div>
+    <div class="row"><div class="t">主题色切换修好</div><span class="pill done">已落地</span></div>
+    <div class="note">根因是旧 Safari 不支持 <code>color-mix()</code>，改为运行时计算 rgba。现为莫兰迪五色。<span class="src">1.md 3.2 · 2.md 2</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">9</div><div>
+    <div class="row"><div class="t">四个 Tab 改名 + 圆润图标</div><span class="pill done">已落地</span></div>
+    <div class="note">Library / Notes / Sparkles / Me。<span class="src">1.md 4</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">10</div><div>
+    <div class="row"><div class="t">导入 / 首开 / 读完 三个时间戳</div><span class="pill done">已落地</span></div>
+    <div class="note">书籍详情里直接显示，同时写入导出的 .md 头部。<span class="src">1.md 5 · 3.md 8</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">11</div><div>
+    <div class="row"><div class="t">导入后 AI 自动分类</div><span class="pill done">已落地（本轮修复）</span></div>
+    <div class="note">之前一直没生效：分类函数读的是旧版单 key 字段，多套 API 上线后它就永远静默失败。现已改为读当前生效的 API。<span class="src">2.md 1</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">12</div><div>
+    <div class="row"><div class="t">首页搜索 + 批量管理</div><span class="pill done">已落地（本轮修复）</span></div>
+    <div class="note">Move / Delete 之前点了没反应——不是没写逻辑，是浏览器在 iframe 里静默屏蔽了原生 <code>confirm/prompt</code>。现已换成应用内弹窗，实测可移动、可删除。<span class="src">3.md 1 · 3.md 2</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">13</div><div>
+    <div class="row"><div class="t">多套 API 可切换，DeepSeek 预填</div><span class="pill done">已落地</span></div>
+    <div class="note">可增删命名配置、随时切换；旧 key 自动迁移，不用重填。<span class="src">3.md 6</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">14</div><div>
+    <div class="row"><div class="t">划词问 AI / 解释 / 翻译 / 收藏</div><span class="pill done">已落地</span></div>
+    <div class="note">自绘选区，长按选词，抬手弹菜单，不触发 iOS 原生全选。<span class="src">前期讨论</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">15</div><div>
+    <div class="row"><div class="t">翻页：轻点左右 + 滑动 + 键盘</div><span class="pill done">已落地</span></div>
+    <div class="note">左 30% 上一页、右 30% 下一页，中间留空避免误触划词。<span class="src">本轮</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">16</div><div>
+    <div class="row"><div class="t">主题关联发现（Discover）</div><span class="pill done">已落地</span></div>
+    <div class="note">AI 找出互证 / 冲突 / 因果 / 递进 / 同一说法，落成真实主题。<span class="src">前期讨论</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">17</div><div>
+    <div class="row"><div class="t">备份与恢复（跨链接搬数据）</div><span class="pill done">已落地</span></div>
+    <div class="note">两个域名是两个独立数据库，靠 Me 页导出 JSON / 导入合并来搬运，重复导入不会重复。<span class="src">本轮</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">18</div><div>
+    <div class="row"><div class="t">Sparkles 空白页</div><span class="pill done">已落地（本轮修复）</span></div>
+    <div class="note">输入框用了绝对定位却没有定位父级，被 Tab 栏盖住了。现在固定在 Tab 栏上方，另加三个可直接点的示例问题。<span class="src">本轮</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">19</div><div>
+    <div class="row"><div class="t">AI 概述 / 大纲自动生成</div><span class="pill done">已落地（本轮接通）</span></div>
+    <div class="note">函数早就写好了，但只挂在一个手动按钮上，所以字段一直是空的。现在导入后会后台自动生成；失败静默，仍可在书里手动重试。<span class="src">1.md 5 · 3.md 8</span></div>
+  </div></div>
+
+  <div class="item"><div class="idx">20</div><div>
+    <div class="row"><div class="t">AI 自检会说清失败原因</div><span class="pill done">已落地（本轮）</span></div>
+    <div class="note">现在报错会带上模型、完整端点、HTTP 状态和服务商原话，还会提示「这个 key 是不是存在另一条链接上」。<span class="src">本轮</span></div>
+  </div></div>
+
+  <h2>二、部分落地 <span class="n">受纯静态网页的硬限制</span></h2>
+
+  <div class="item"><div class="idx">21</div><div>
+    <div class="row"><div class="t">Obsidian 同步</div><span class="pill part">部分</span></div>
+    <div class="note">Sync now 是<b>真导出</b>：每本书一个 .md、主题汇总一个 themes.md。Chrome/Edge 可选目录直接写入；Safari 只能逐个下载。它<b>不是</b>双向自动同步——静态网页无权持续读写你 Mac 上的文件夹。</div>
+  </div></div>
+
+  <div class="item"><div class="idx">22</div><div>
+    <div class="row"><div class="t">网络热评 / 评分</div><span class="pill part">部分</span></div>
+    <div class="note">接的是 Open Library 公开数据：真实评分、评分人数、简介、初版年份。不是中文社区的书评内容——没有稳定且合法的免费中文书评接口。</div>
+  </div></div>
+
+  <div class="item"><div class="idx">23</div><div>
+    <div class="row"><div class="t">AI「打开即用」</div><span class="pill part">部分</span></div>
+    <div class="note">地址和模型已预填，你只需填一次 key。纯静态页面不能内置密钥——页面是公开的，谁打开都能看到，等于把 key 公开送人。</div>
+  </div></div>
+
+  <div class="item"><div class="idx">24</div><div>
+    <div class="row"><div class="t">主题联想通知</div><span class="pill part">部分</span></div>
+    <div class="note">off / 即时 / 每日 三档已落地。但只在 App 打开时触发；iOS 上的静态网页做不到后台推送。</div>
+  </div></div>
+
+  <h2>三、未落地 <span class="n">需要你先定方向</span></h2>
+
+  <div class="item"><div class="idx">25</div><div>
+    <div class="row"><div class="t">AI 读书行为分析</div><span class="pill todo">待定</span></div>
+    <div class="note">哪本笔记最多、哪本读得最快、哪本弃读了。数据现在都齐（时长 / 时间戳 / 进度 / 笔记数），只差一个分析页。<b>卡在：放 Sparkles 还是 Me？</b></div>
+  </div></div>
+
+  <div class="item"><div class="idx">26</div><div>
+    <div class="row"><div class="t">AI 书籍推荐</div><span class="pill todo">待定</span></div>
+    <div class="note">按你的书目和行为推荐，并带上概述大纲与评分。设计稿已有。<b>卡在：推荐来源用 AI 自由生成，还是先查 Open Library 再让 AI 排序？</b></div>
+  </div></div>
+
+  <div class="item"><div class="idx">27</div><div>
+    <div class="row"><div class="t">Sparkles 多对话</div><span class="pill todo">待定</span></div>
+    <div class="note">新建对话、自定义名称、对话列表、把对话收藏到 Notes 的主题下。只在设计稿。<b>卡在：对话要不要持久化存储（会占用本地空间）？</b></div>
+  </div></div>
+
+  <div class="item"><div class="idx">28</div><div>
+    <div class="row"><div class="t">推荐书收藏 + 首页 New for you</div><span class="pill todo">待定</span></div>
+    <div class="note">收藏推荐书后进首页推荐位。只在设计稿，依赖第 26 条先落地。</div>
+  </div></div>
+
+  <div class="item"><div class="idx">29</div><div>
+    <div class="row"><div class="t">复习机制（间隔重复）</div><span class="pill todo">待定</span></div>
+    <div class="note">按笔记生成复习卡片、到期提醒。<b>卡在：你要的是「重读原文」还是「卡片自测」？</b></div>
+  </div></div>
+
+  <div class="item"><div class="idx">30</div><div>
+    <div class="row"><div class="t">多设备自动云同步</div><span class="pill todo">待定</span></div>
+    <div class="note">目前靠手动导出/导入 JSON。<b>卡在：要真自动同步就得引入后端账号体系，这会推翻「纯本地、Mac 不用常开」的前提。</b></div>
+  </div></div>
+
+  <div class="callout">
+    <h3>关于「API key 填了为什么不行」</h3>
+    <p>
+      三个可能，按概率排：<b>① key 存在了另一条链接上</b>——GitHub 和 WorkBuddy 是两个域名，本地数据库彼此独立，在 A 填的 key 到 B 就是不存在的；
+      <b>② 保存时被旧值覆盖</b>——原来每敲一个字符就写一次库，慢的那次可能最后落盘，把完整 key 截成半截（已修：写入串行化）；
+      <b>③ key 本身无效或过期</b>。
+      现在去 Me 页点 <b>Test AI</b>，它会直接告诉你属于哪一种：会显示模型名、端点、HTTP 状态和服务商原文，key 那一栏下方也会标出「这个 key 是否存在于当前链接」。
+    </p>
+  </div>
+
+  <footer>
+    对照表随代码一起更新 · 最近一次：2026-12-01
+  </footer>
+</div>
+</body>
+</html>

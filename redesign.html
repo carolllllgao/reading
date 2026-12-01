@@ -204,6 +204,12 @@
   .tag-edit .ttag b{position:absolute;right:6px;top:4px;font-weight:400;opacity:.6;font-size:11px}
   .tag-add{font-size:11px;padding:5px 10px;border:1px dashed var(--l-border);border-radius:9px;color:var(--l-accent)}
   .dark .tag-add{border-color:var(--d-border);color:var(--d-accent)}
+  /* three stat cards (Me) */
+  .stat3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .stat3 .stat{background:var(--l-card);border:1px solid var(--l-line);border-radius:11px;padding:11px 4px;text-align:center}
+  .stat3 .stat b{display:block;font-size:19px;color:var(--l-accent);font-weight:650}
+  .stat3 .stat span{font-size:9px;color:var(--l-text2)}
+
   /* period segmented (Me) */
   .period{display:flex;gap:5px;margin:12px 0}
   .period span{flex:1;text-align:center;font-size:10.5px;padding:6px;border-radius:8px;background:var(--l-surface2);color:var(--l-text2)}
@@ -503,6 +509,51 @@
       </ul>
     </div>
 
+    <!-- ============ ME · STATS ============ -->
+    <div class="cell">
+      <div class="cell-head"><span class="cell-title">5b · Me 数据总览</span><span class="cell-tag">先出图</span></div>
+      <div class="cell-desc">第 3 条：在读 / 读完多少本 + 总阅读时长，数据采集已落地，这一屏是展示设计。</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
+        <div class="screen">
+          <div class="scroll">
+            <div class="hd"><h2>Me</h2></div>
+            <div class="group">
+              <div class="gtitle">YOUR LIBRARY</div>
+              <div class="stat3">
+                <div class="stat"><b>7</b><span>Reading</span></div>
+                <div class="stat"><b>12</b><span>Finished</span></div>
+                <div class="stat"><b>42h</b><span>Total</span></div>
+              </div>
+            </div>
+            <div class="group">
+              <div class="gtitle">BACKUP &amp; RESTORE</div>
+              <div class="card rows">
+                <div class="row"><div class="rlabel">Export backup</div><div class="val">›</div></div>
+                <div class="row"><div class="rlabel">Import backup</div><div class="val">›</div></div>
+                <div style="font-size:10px;line-height:1.6;color:var(--l-text2);padding:8px 0 2px">Two links = two libraries. Export here, import there — nothing is deleted.</div>
+              </div>
+            </div>
+            <div class="group">
+              <div class="gtitle">AI PROVIDER</div>
+              <div class="card rows">
+                <div class="row"><div class="rlabel">DeepSeek</div><div class="val accent">● Active</div></div>
+                <div class="row"><div class="rlabel">OpenAI</div><div class="val">›</div></div>
+                <div class="row"><div class="rlabel">+ Add another API</div><div class="val">›</div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tabs"></div>
+        </div>
+      </div>
+      <ul class="changes">
+        <li>三格数字卡：在读 / 读完 / 累计分钟，数据来自真实 IndexedDB</li>
+        <li>Backup &amp; Restore 解决「换域名像被覆盖」——导出文件跨链接搬运</li>
+        <li>多套 API 列出来、可切换，保留手动配置入口</li>
+      </ul>
+    </div>
+
     <!-- ============ SPARKLES · INSIGHTS ============ -->
     <div class="cell">
       <div class="cell-head"><span class="cell-title">6 · Sparkles 行为分析</span><span class="cell-tag">待实现</span></div>
@@ -575,6 +626,44 @@
         <li>每本推荐都写「为什么推荐给你」，理由来自你的真实笔记/行为</li>
         <li>点开有 AI 概述 / 大纲 / 网络热评三块(对应你问的"在哪里")</li>
         <li>这三项目前是空字段，需接 AI + 数据源后才成立</li>
+      </ul>
+    </div>
+
+    <!-- ============ HOME · NEW ARRIVALS ============ -->
+    <div class="cell">
+      <div class="cell-head"><span class="cell-title">8 · 首页新书推荐 + 收藏</span><span class="cell-tag">先出图</span></div>
+      <div class="cell-desc">第 4/5 条讨论结论：书籍推荐不搬进 Sparkles，改在 Library 首页做一行「New for you」；收藏的书从这里进。</div>
+      <div class="phone">
+        <div class="notch"></div>
+        <div class="status"><span>20:08</span><span>▮▮▮ ᯤ ▰</span></div>
+        <div class="screen">
+          <div class="scroll">
+            <div class="hd"><h2>Library</h2><div class="add">+</div></div>
+            <div class="search" style="display:flex;align-items:center;gap:6px;border:1px solid var(--l-line);border-radius:9px;padding:7px 10px;font-size:11px;color:var(--l-text2);margin-bottom:10px">⌕ &nbsp;Search title, author, tag…</div>
+            <div class="sect">NEW FOR YOU</div>
+            <div class="card rec-book">
+              <div class="rcover b1">T</div>
+              <div class="rinfo"><div class="rt">Thinking in Systems</div><div class="ra">Donella Meadows · ★ 4.6</div><div class="rwhy">Saved from Sparkles · tap to read</div></div>
+              <div style="font-size:16px;color:var(--l-accent)">♥</div>
+            </div>
+            <div class="card rec-book">
+              <div class="rcover b2">A</div>
+              <div class="rinfo"><div class="rt">Antifragile</div><div class="ra">Nassim Taleb · ★ 4.4</div><div class="rwhy">Matches your Finance tags</div></div>
+              <div style="font-size:16px;color:var(--l-text2)">♡</div>
+            </div>
+            <div class="sect" style="margin-top:14px">YOUR BOOKS</div>
+            <div class="card rows" style="padding:8px 11px">
+              <div class="row"><div class="rlabel">The Design of Everyday Things</div><div class="val">62%</div></div>
+              <div class="row"><div class="rlabel">The Innovator's Dilemma</div><div class="val">100%</div></div>
+            </div>
+          </div>
+          <div class="tabs"></div>
+        </div>
+      </div>
+      <ul class="changes">
+        <li>书籍推荐留在首页而不是 Sparkles——第 4 条讨论结论，Sparkles 只保留对话</li>
+        <li>收藏（♥）的书从 Sparkles 进入首页新书列表，第 5 条落地路径</li>
+        <li>搜索框与批量选择已在真实 App 落地，这屏展示它们的位置</li>
       </ul>
     </div>
 

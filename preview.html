@@ -115,9 +115,14 @@
 <script>
   // Bust cache on every load so the iframe always shows the newest build.
   (function(){
+    // On a real phone, skip the desktop frame and open the full-screen app directly.
+    const isPhone = /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent) ||
+      (window.innerWidth <= 700 && 'ontouchstart' in window);
+    if (isPhone) { window.location.replace('./index.html?v=' + Date.now()); return; }
+
     const frame = document.getElementById('frame');
     const v = Date.now();
-    frame.src = './index.html?v=' + v;
+    frame.src = './index.html?embedded=1&v=' + v;
 
     const d = new Date();
     const pad = n => String(n).padStart(2,'0');
@@ -126,7 +131,7 @@
 
     // keep the two direct links in sync with the same cache-buster
     document.querySelectorAll('a.link[href^="./index.html"]').forEach(a => {
-      a.href = './index.html?v=' + v;
+      a.href = './index.html?embedded=1&v=' + v;
     });
   })();
 </script>

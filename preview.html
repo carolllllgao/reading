@@ -1,139 +1,20 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Read · 预览入口</title>
-<style>
-  :root{
-    --bg:#eceae5; --card:#fff; --ink:#22201c; --muted:#6f6a60; --line:#ded9cd; --accent:#3F7A5E;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:"PingFang SC",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
-    background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.55;-webkit-font-smoothing:antialiased}
-  .shell{max-width:1180px;margin:0 auto;padding:28px 22px 60px}
-  .head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-  h1{font-size:21px;font-weight:650;letter-spacing:-.3px}
-  .meta{font-size:12px;color:var(--muted);margin-top:5px}
-  .stamp{font-size:11px;color:var(--muted);background:var(--card);border:1px solid var(--line);
-    border-radius:20px;padding:5px 12px;white-space:nowrap}
-  .stamp b{color:var(--accent);font-weight:600}
-
-  .layout{display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:start}
-  @media(max-width:900px){.layout{grid-template-columns:1fr;gap:22px}}
-
-  /* phone frame */
-  .stage{display:flex;flex-direction:column;align-items:center;gap:12px}
-  .phone{width:390px;height:844px;max-width:100%;border-radius:44px;border:9px solid #262521;
-    box-shadow:0 20px 46px rgba(0,0,0,.20);overflow:hidden;background:#201F1B;position:relative;flex:none}
-  .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:130px;height:24px;
-    background:#262521;border-radius:0 0 16px 16px;z-index:9;pointer-events:none}
-  .phone iframe{width:100%;height:100%;border:0;display:block;background:#201F1B}
-  .stage-note{font-size:11.5px;color:var(--muted);text-align:center;max-width:390px;line-height:1.7}
-
-  /* side panel */
-  .panel{display:flex;flex-direction:column;gap:14px;min-width:0}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:16px 18px}
-  .card h3{font-size:13px;font-weight:650;margin-bottom:4px;display:flex;align-items:center;gap:7px}
-  .card p{font-size:12px;color:var(--muted);line-height:1.65}
-  .num{width:20px;height:20px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;
-    display:inline-flex;align-items:center;justify-content:center;font-weight:600;flex:none}
-  .links{display:flex;flex-direction:column;gap:9px;margin-top:11px}
-  a.link{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;
-    font-size:12.5px;color:var(--ink);background:#f7f4ee;border:1px solid var(--line);
-    border-radius:10px;padding:10px 13px;transition:.15s}
-  a.link:hover{border-color:var(--accent);background:#f1f7f3}
-  a.link .u{font-size:10.5px;color:var(--muted);word-break:break-all}
-  a.link .go{color:var(--accent);font-weight:600;flex:none}
-  .tag{display:inline-block;font-size:10px;padding:2px 7px;border-radius:20px;
-    background:rgba(63,122,94,.12);color:var(--accent);margin-left:6px;vertical-align:middle}
-  .warn{background:#fdf6ec;border-color:#e8d9be}
-  .warn h3{color:#96683c}
-  .warn p{color:#7d6a4f}
-  .kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;
-    background:#eee9df;border:1px solid var(--line);border-radius:5px;padding:1px 5px}
-  footer{margin-top:30px;font-size:11.5px;color:var(--muted);text-align:center;line-height:1.9}
-</style>
-</head>
-<body>
-<div class="shell">
-  <div class="head">
-    <div>
-      <h1>Read · 预览入口</h1>
-      <div class="meta">左边就是手机尺寸的真机预览，电脑上直接看；手机打开则是全屏。</div>
-    </div>
-    <div class="stamp">版本 <b id="stamp">…</b></div>
-  </div>
-
-  <div class="layout">
-    <div class="stage">
-      <div class="phone">
-        <div class="notch"></div>
-        <iframe id="frame" src="./index.html?v=20261130_2020" title="Read app preview"></iframe>
-      </div>
-      <div class="stage-note">↑ 这是真实 App（不是设计稿）。点里面的按钮可以操作，数据存在当前浏览器本地。</div>
-    </div>
-
-    <div class="panel">
-      <div class="card">
-        <h3><span class="num">1</span> 真实 App <span class="tag">可交互</span></h3>
-        <p>左边的手机框加载的就是线上 App。电脑上从这里点、导入、划词都能试。</p>
-        <div class="links">
-          <a class="link" href="./index.html?v=20261130_2020" target="_blank" rel="noopener">
-            <span>在新标签页打开 App<div class="u">carolllllgao.github.io/reading/</div></span><span class="go">打开 →</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="card">
-        <h3><span class="num">2</span> 四 Tab 设计稿 <span class="tag">看图</span></h3>
-        <p>4 个 Tab 的重新设计，支持 Light / Dark 切换。这是静态稿，确认方向后才落到代码。</p>
-        <div class="links">
-          <a class="link" href="./redesign.html" target="_blank" rel="noopener">
-            <span>打开设计稿<div class="u">…/reading/redesign.html</div></span><span class="go">打开 →</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="card warn">
-        <h3>手机看到的是旧版？</h3>
-        <p>GitHub Pages 有 CDN 和 Safari 缓存，push 后可能要几分钟，而且手机会优先用缓存。强制刷新方法：在链接后面加 <span class="kbd">?v=随便一个数字</span>，或者 Safari 里长按刷新按钮选「无痕重新加载」。</p>
-      </div>
-
-      <div class="card">
-        <h3><span class="num">3</span> 在手机上打开</h3>
-        <p>手机上访问同一个地址即可全屏。想当 App 用：Safari → 分享 → 添加到主屏幕。</p>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    本页是预览入口，不改变 App 本身。<br>
-    每次更新后刷新本页即可看到最新内容。
-  </footer>
-</div>
+<title>Read · Preview</title>
 <script>
-  // Bust cache on every load so the iframe always shows the newest build.
+  // Stable alias: old links point here, the shell itself lives at index.html.
   (function(){
-    // On a real phone, skip the desktop frame and open the full-screen app directly.
-    const isPhone = /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent) ||
-      (window.innerWidth <= 700 && 'ontouchstart' in window);
-    if (isPhone) { window.location.replace('./index.html?v=' + Date.now()); return; }
-
-    const frame = document.getElementById('frame');
-    const v = Date.now();
-    frame.src = './index.html?embedded=1&v=' + v;
-
-    const d = new Date();
-    const pad = n => String(n).padStart(2,'0');
-    document.getElementById('stamp').textContent =
-      `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-
-    // keep the two direct links in sync with the same cache-buster
-    document.querySelectorAll('a.link[href^="./index.html"]').forEach(a => {
-      a.href = './index.html?embedded=1&v=' + v;
-    });
+    var isPhone = /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent) ||
+      (window.innerWidth <= 560 && window.matchMedia('(pointer: coarse)').matches);
+    var target = isPhone ? './app.html' : './index.html';
+    location.replace(target + (location.search || ''));
   })();
 </script>
+</head>
+<body style="margin:0;background:#eceae5;font-family:-apple-system,'PingFang SC',sans-serif;color:#6f6a60;display:flex;align-items:center;justify-content:center;height:100vh;font-size:13px">
+  Opening preview…
 </body>
 </html>
